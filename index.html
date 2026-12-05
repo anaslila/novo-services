@@ -1,0 +1,3727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#E9EEF2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="NOVO SERVICES" />
+  <meta name="application-name" content="NOVO SERVICES" />
+  <meta name="description" content="NOVO SERVICES — Online Cloud Storage, High-Speed Wi-Fi Internet, and Managed Web Hosting Platform." />
+  <title>NOVO SERVICES — Cloud, Wi-Fi &amp; Web Hosting</title>
+
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Zn8r6c81/favicon-logo.png" />
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/52nSPnhc/app-logo.png" />
+  <link id="dynamic-manifest" rel="manifest" href="" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & TYPOGRAPHY (VISIA PRO + STRICT NEOMORPHISM)
+       ========================================================================== */
+    :root {
+      --primary: #04ACE6;
+      --primary-dark: #028DBF;
+      --primary-light: #DFF6FF;
+      --bg: #E9EEF2;
+      --surface: #E9EEF2;
+      --text-main: #263746;
+      --text-secondary: #7D8B96;
+      --success: #1E9E6A;
+      --error: #D94E5A;
+      --warning: #D68A1E;
+
+      /* Neomorphic Shadow System calibrated for #E9EEF2 */
+      --shadow-dark: #c8d0d6;
+      --shadow-light: #ffffff;
+
+      --neo-raised: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+      --neo-raised-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+      --neo-raised-lg: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light);
+      --neo-inset: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+      --neo-inset-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+
+      --font-primary: 'Visia Pro', 'VisiaPro', 'Avenir Next', 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --nav-height: 76px;
+      --sidebar-width: 260px;
+
+      --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET, SAFE AREAS & CONTENT PROTECTION
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: var(--font-primary);
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
+    }
+
+    /* Allow typing inside inputs while keeping UI chrome non-selectable */
+    input, textarea, select {
+      font-family: var(--font-primary);
+      user-select: text;
+      -webkit-user-select: text;
+      color: var(--text-main);
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: auto;
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: var(--font-primary);
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. CORE NEOMORPHISM PRIMITIVES
+       ========================================================================== */
+    .neo-surface {
+      background: var(--surface);
+      box-shadow: var(--neo-raised);
+      border-radius: var(--radius-lg);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .neo-surface-sm {
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      border-radius: var(--radius-md);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .neo-inset {
+      background: var(--surface);
+      box-shadow: var(--neo-inset);
+      border-radius: var(--radius-md);
+    }
+
+    .neo-inset-sm {
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      border-radius: var(--radius-sm);
+    }
+
+    .neo-btn {
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+    }
+
+    .neo-btn:hover {
+      color: var(--primary);
+    }
+
+    .neo-btn:active, .neo-btn.is-pressed {
+      box-shadow: var(--neo-inset-sm);
+      transform: scale(0.985);
+    }
+
+    .neo-btn-primary {
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      border-radius: var(--radius-md);
+      color: var(--primary);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      position: relative;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .neo-btn-primary:hover {
+      color: var(--primary-dark);
+    }
+
+    .neo-btn-primary:active {
+      box-shadow: var(--neo-inset-sm);
+      transform: scale(0.985);
+    }
+
+    .neo-btn-solid {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 5px 5px 12px rgba(4, 172, 230, 0.28), -4px -4px 10px #ffffff;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .neo-btn-solid:hover {
+      background: var(--primary-dark);
+    }
+
+    .neo-btn-solid:active {
+      transform: scale(0.985);
+      box-shadow: inset 3px 3px 7px rgba(0, 95, 130, 0.35);
+    }
+
+    .neo-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      position: relative;
+      flex-shrink: 0;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+    }
+
+    .neo-icon-btn:hover {
+      color: var(--primary);
+    }
+
+    .neo-icon-btn:active {
+      box-shadow: var(--neo-inset-sm);
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       4. LAYOUT SHELL (MOBILE-FIRST + RESPONSIVE DESKTOP SIDEBAR)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    /* Desktop Left Sidebar */
+    .desktop-sidebar {
+      display: none;
+    }
+
+    .main-viewport {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 18px 28px;
+    }
+
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 32px;
+      }
+
+      .desktop-sidebar {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: var(--sidebar-width);
+        flex-shrink: 0;
+        padding: 28px 20px;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        background: var(--surface);
+        box-shadow: 6px 0 18px rgba(200, 208, 214, 0.55);
+        z-index: 30;
+      }
+
+      .main-viewport {
+        padding: 28px 36px 48px;
+      }
+
+      .mobile-bottom-nav {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       5. HEADER & DYNAMIC GREETING
+       ========================================================================== */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: transparent;
+    }
+
+    .greeting-block {
+      min-width: 0;
+    }
+
+    .greeting-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .greeting-icon {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .greeting-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .greeting-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 10px;
+      right: 11px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 2px var(--surface);
+    }
+
+    .notif-dot.hidden {
+      display: none;
+    }
+
+    /* ==========================================================================
+       6. VIEW ROUTER & SCREEN TRANSITIONS
+       ========================================================================== */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenEnter var(--transition-med) forwards;
+    }
+
+    @keyframes screenEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       7. GLOBAL SEARCH BAR
+       ========================================================================== */
+    .search-shell {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-inset);
+    }
+
+    .search-input-wrap svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      outline: none;
+      min-width: 0;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .search-clear {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-results-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--neo-raised);
+    }
+
+    .search-results-panel.open {
+      display: block;
+      animation: screenEnter 180ms ease-out forwards;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      margin-bottom: 10px;
+      width: 100%;
+      text-align: left;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .search-result-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .search-result-item:active {
+      box-shadow: var(--neo-inset-sm);
+      transform: scale(0.99);
+    }
+
+    /* ==========================================================================
+       8. HERO WELCOME & STRICT 2-COLUMN SERVICE GRID
+       ========================================================================== */
+    .hero-card {
+      padding: 22px 20px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .hero-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 28px;
+      }
+    }
+
+    .hero-title {
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .section-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+    }
+
+    /* STRICT 2-COLUMN SQUARE GRID ON MOBILE, SCALED ON TABLET/DESKTOP */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .services-grid {
+        gap: 22px;
+      }
+    }
+
+    .service-card {
+      aspect-ratio: 1 / 1;
+      min-height: 172px;
+      padding: 18px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--neo-raised);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+      position: relative;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    @media (min-width: 640px) {
+      .service-card {
+        aspect-ratio: auto;
+        min-height: 205px;
+        padding: 24px 22px;
+      }
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .service-card:active {
+      box-shadow: var(--neo-inset);
+      transform: scale(0.98);
+    }
+
+    .service-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .service-icon-orb {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      transition: transform var(--transition-fast);
+    }
+
+    .service-card:hover .service-icon-orb {
+      transform: scale(1.05);
+    }
+
+    .service-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .service-card:hover .service-arrow {
+      color: var(--primary);
+    }
+
+    .service-card-body {
+      width: 100%;
+    }
+
+    .service-card-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 5px;
+      line-height: 1.25;
+    }
+
+    .service-card-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .service-card-title {
+        font-size: 1.12rem;
+      }
+      .service-card-desc {
+        font-size: 0.85rem;
+      }
+    }
+
+    /* Fourth Promotional Card — Intentionally Designed Disabled State */
+    .service-card.is-coming-soon {
+      cursor: not-allowed;
+      box-shadow: var(--neo-inset);
+      opacity: 0.88;
+    }
+
+    .service-card.is-coming-soon:hover,
+    .service-card.is-coming-soon:active {
+      transform: none;
+      box-shadow: var(--neo-inset);
+    }
+
+    .service-card.is-coming-soon .service-icon-orb {
+      box-shadow: var(--neo-raised-sm);
+      color: var(--text-secondary);
+    }
+
+    .coming-soon-pill {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+    }
+
+    /* ==========================================================================
+       9. DASHBOARD SECTIONS: QUICK ACTIONS, WHY NOVO, ACTIVITY, SUPPORT, FOOTER
+       ========================================================================== */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 640px) {
+      .quick-actions-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .quick-action-btn {
+      padding: 15px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+    }
+
+    .quick-action-btn:hover {
+      color: var(--primary);
+    }
+
+    .quick-action-btn:active {
+      box-shadow: var(--neo-inset-sm);
+      transform: scale(0.985);
+    }
+
+    .qa-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 580px) {
+      .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .why-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .why-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .why-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .why-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Recent Activity */
+    .activity-card {
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .empty-state {
+      padding: 24px 16px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-inset);
+    }
+
+    .empty-state-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .empty-state-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .empty-state-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .activity-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+    }
+
+    .activity-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .activity-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Support Banner */
+    .support-card {
+      padding: 22px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .support-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 26px;
+      }
+    }
+
+    /* Footer */
+    .app-footer {
+      padding: 24px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--neo-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .footer-brand span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-link-btn {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      transition: color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .footer-link-btn:hover {
+      color: var(--primary);
+    }
+
+    .footer-link-btn:active {
+      box-shadow: var(--neo-inset-sm);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       10. SERVICE DETAIL SCREENS (CLOUD, WI-FI, HOSTING)
+       ========================================================================== */
+    .subpage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .back-btn:active {
+      box-shadow: var(--neo-inset-sm);
+    }
+
+    .demo-notice {
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-inset);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-bottom: 22px;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .demo-notice svg {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .service-hero-banner {
+      padding: 22px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .service-hero-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 28px;
+      }
+    }
+
+    .service-illustration {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--neo-inset);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .benefits-strip {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .benefits-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .benefit-pill {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .benefit-pill svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Segmented Controls & Filters */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-inset);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      color: var(--primary);
+    }
+
+    /* Plan Cards Grid */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 720px) {
+      .plans-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .plan-card {
+      padding: 22px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--neo-raised);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+    }
+
+    .plan-card.is-featured {
+      box-shadow: 10px 10px 22px var(--shadow-dark), -10px -10px 22px var(--shadow-light), inset 0 0 0 1.5px rgba(4, 172, 230, 0.35);
+    }
+
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      align-self: flex-start;
+    }
+
+    .plan-headline {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .plan-price {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .plan-cycle {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-specs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+    }
+
+    .plan-specs-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+
+    .plan-specs-list li svg {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Comparison Matrix */
+    .comparison-wrap {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--neo-raised);
+      margin-bottom: 26px;
+      overflow-x: auto;
+    }
+
+    .comparison-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      font-size: 0.84rem;
+    }
+
+    .comparison-table th {
+      text-align: left;
+      padding: 10px 14px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .comparison-table td {
+      padding: 12px 14px;
+      background: var(--surface);
+      color: var(--text-main);
+    }
+
+    .comparison-table tbody tr td:first-child {
+      border-radius: 12px 0 0 12px;
+      font-weight: 600;
+      box-shadow: inset 3px 3px 6px var(--shadow-dark), inset 0 -3px 6px var(--shadow-light);
+    }
+
+    .comparison-table tbody tr td:not(:first-child):not(:last-child) {
+      box-shadow: inset 0 3px 6px var(--shadow-dark), inset 0 -3px 6px var(--shadow-light);
+    }
+
+    .comparison-table tbody tr td:last-child {
+      border-radius: 0 12px 12px 0;
+      box-shadow: inset -3px 3px 6px var(--shadow-dark), inset 0 -3px 6px var(--shadow-light);
+    }
+
+    /* ==========================================================================
+       11. ORDERS & ACCOUNT SCREENS
+       ========================================================================== */
+    .profile-card {
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .avatar-orb {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: var(--neo-inset);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .account-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .account-menu-item {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .account-menu-item:active {
+      box-shadow: var(--neo-inset-sm);
+      transform: scale(0.99);
+    }
+
+    .account-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    /* Toggle Switch */
+    .neo-switch {
+      width: 48px;
+      height: 26px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      position: relative;
+      transition: all var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .neo-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      box-shadow: 2px 2px 5px var(--shadow-dark);
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .neo-switch.on::after {
+      transform: translateX(20px);
+      background: var(--primary);
+    }
+
+    /* ==========================================================================
+       12. NAVIGATION (MOBILE BOTTOM BAR & DESKTOP SIDEBAR)
+       ========================================================================== */
+    .mobile-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+      background: var(--surface);
+      box-shadow: 0 -6px 18px rgba(200, 208, 214, 0.7);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      z-index: 40;
+    }
+
+    .nav-tab {
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+    }
+
+    /* Sidebar Navigation */
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .sidebar-brand-name {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      transition: all var(--transition-fast);
+    }
+
+    .sidebar-link:hover {
+      color: var(--primary);
+    }
+
+    .sidebar-link.active {
+      color: var(--primary);
+      box-shadow: var(--neo-inset-sm);
+    }
+
+    /* ==========================================================================
+       13. MODALS & BOTTOM SHEETS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(233, 238, 242, 0.84);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      padding-bottom: calc(16px + var(--safe-bottom));
+      z-index: 60;
+      opacity: 0;
+      transition: opacity var(--transition-med);
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      padding: 24px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-lg);
+      transform: translateY(16px);
+      transition: transform var(--transition-med);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .neo-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .neo-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       14. NEOMORPHISM TOAST SYSTEM
+       ========================================================================== */
+    .toast-stack {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      right: 16px;
+      left: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .toast-stack {
+        left: auto;
+        right: 24px;
+        margin: 0;
+        width: 380px;
+      }
+    }
+
+    .neo-toast {
+      pointer-events: auto;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-raised);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .neo-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .toast-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toast-success .toast-icon { color: var(--success); }
+    .toast-error .toast-icon { color: var(--error); }
+    .toast-warning .toast-icon { color: var(--warning); }
+    .toast-info .toast-icon { color: var(--primary); }
+
+    .toast-text {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    /* Install Banner */
+    .install-banner {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--neo-raised-sm);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .install-banner.visible {
+      display: flex;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      box-shadow: var(--neo-inset-sm);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- DESKTOP SIDEBAR NAVIGATION -->
+    <aside class="desktop-sidebar" aria-label="Primary Navigation">
+      <div>
+        <div class="sidebar-brand">
+          <div class="brand-logo-wrap">
+            <img src="https://i.postimg.cc/Zn8r6c81/favicon-logo.png" alt="NOVO SERVICES Logo" />
+          </div>
+          <div>
+            <div class="sidebar-brand-name">NOVO SERVICES</div>
+            <div style="font-size: 0.72rem; color: var(--text-secondary);">Digital Infrastructure</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="sidebar-link active" data-nav="home" onclick="navigateTo('home')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>Home</span>
+          </button>
+
+          <button class="sidebar-link" data-nav="services" onclick="navigateTo('services')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            <span>Services</span>
+          </button>
+
+          <button class="sidebar-link" data-nav="orders" onclick="navigateTo('orders')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h6"/><path d="M19 13v6"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>
+            <span>Orders</span>
+          </button>
+
+          <button class="sidebar-link" data-nav="account" onclick="navigateTo('account')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Account</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="neo-inset-sm" style="padding: 14px;">
+        <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px;">Install Novo App</div>
+        <div style="font-size: 0.73rem; color: var(--text-secondary); margin-bottom: 10px;">Add to your device home screen for instant access.</div>
+        <button class="neo-btn-primary" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;" onclick="triggerInstallFlow()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>Install App</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWPORT -->
+    <main class="main-viewport">
+      <!-- HEADER WITH DYNAMIC TIME-BASED GREETING -->
+      <header class="app-header">
+        <div class="brand-lockup">
+          <div class="brand-logo-wrap" onclick="navigateTo('home')" style="cursor: pointer;" title="NOVO SERVICES Home">
+            <img src="https://i.postimg.cc/Zn8r6c81/favicon-logo.png" alt="NOVO SERVICES" />
+          </div>
+          <div class="greeting-block">
+            <div class="greeting-row">
+              <span id="greeting-icon" class="greeting-icon" aria-hidden="true"></span>
+              <h1 id="greeting-text" class="greeting-title">Good Morning</h1>
+            </div>
+            <p class="greeting-sub">Welcome to Novo Services</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="neo-icon-btn" id="header-install-btn" onclick="triggerInstallFlow()" aria-label="Install App" title="Install App">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          </button>
+
+          <button class="neo-icon-btn" onclick="openNotificationsModal()" aria-label="Notifications" title="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span id="notif-dot" class="notif-dot"></span>
+          </button>
+
+          <button class="neo-icon-btn" onclick="navigateTo('account')" aria-label="User Account" title="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- DISMISSIBLE PWA INSTALL PROMPT BANNER -->
+      <div id="install-banner" class="install-banner" role="region" aria-label="Install App">
+        <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+          <img src="https://i.postimg.cc/52nSPnhc/app-logo.png" alt="NOVO SERVICES App Icon" style="width: 38px; height: 38px; object-fit: contain; flex-shrink: 0;" />
+          <div style="min-width: 0;">
+            <div style="font-size: 0.88rem; font-weight: 600; color: var(--text-main);">NOVO SERVICES App</div>
+            <div style="font-size: 0.76rem; color: var(--text-secondary);">Install on your home screen for a full-screen experience.</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+          <button class="neo-btn-primary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="triggerInstallFlow()">Install</button>
+          <button class="neo-icon-btn" style="width: 34px; height: 34px;" onclick="dismissInstallBanner()" aria-label="Dismiss Install Prompt">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- FUNCTIONAL GLOBAL SEARCH -->
+      <div class="search-shell">
+        <div class="search-input-wrap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="global-search-input" class="search-input" type="search" placeholder="Search cloud storage, Wi-Fi plans, web hosting..." autocomplete="off" aria-label="Search plans and services" />
+          <button id="search-clear-btn" class="search-clear" onclick="clearSearch()" aria-label="Clear search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="search-results-panel" class="search-results-panel" aria-live="polite"></div>
+      </div>
+
+      <!-- ====================================================================
+           SCREEN 1: DASHBOARD — MAIN HOME SCREEN
+           ==================================================================== -->
+      <section id="screen-home" class="screen active" aria-label="Dashboard Home">
+        <!-- Welcome Section -->
+        <div class="neo-surface hero-card">
+          <div>
+            <h2 class="hero-title">Everything you need, in one place.</h2>
+            <p class="hero-subtitle">Manage your digital services with Novo.</p>
+          </div>
+          <button class="neo-btn-primary" onclick="navigateTo('services')">
+            <span>Explore Services</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- OUR SERVICES — STRICT 2-COLUMN SQUARE GRID -->
+        <div class="section-header">
+          <h3 class="section-label">OUR SERVICES</h3>
+          <span class="section-tag">3 Active Platforms</span>
+        </div>
+
+        <div class="services-grid">
+          <!-- 1. Cloud Service -->
+          <button class="service-card" onclick="openServiceScreen('cloud')">
+            <div class="service-card-top">
+              <div class="service-icon-orb">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </div>
+              <span class="service-arrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-title">Cloud Service</div>
+              <p class="service-card-desc">Explore and purchase cloud storage plans.</p>
+            </div>
+          </button>
+
+          <!-- 2. Wi-Fi Service -->
+          <button class="service-card" onclick="openServiceScreen('wifi')">
+            <div class="service-card-top">
+              <div class="service-icon-orb">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+              </div>
+              <span class="service-arrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-title">Wi-Fi Service</div>
+              <p class="service-card-desc">Discover internet plans for your home or business.</p>
+            </div>
+          </button>
+
+          <!-- 3. Web Hosting -->
+          <button class="service-card" onclick="openServiceScreen('hosting')">
+            <div class="service-card-top">
+              <div class="service-icon-orb">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+              </div>
+              <span class="service-arrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-title">Web Hosting</div>
+              <p class="service-card-desc">Find hosting solutions for your website.</p>
+            </div>
+          </button>
+
+          <!-- 4. Promotional Coming Soon Card (Disabled State) -->
+          <div class="service-card is-coming-soon" aria-disabled="true" role="group" aria-label="More Services Coming Soon">
+            <div class="service-card-top">
+              <div class="service-icon-orb">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+              </div>
+              <span class="coming-soon-pill">Soon</span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-title" style="color: var(--text-secondary);">More Services Coming Soon</div>
+              <p class="service-card-desc">Upcoming digital infrastructure modules are currently in preparation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- A. QUICK ACTIONS -->
+        <div class="section-header">
+          <h3 class="section-label">QUICK ACTIONS</h3>
+        </div>
+        <div class="quick-actions-grid">
+          <button class="quick-action-btn" onclick="navigateTo('orders')">
+            <span class="qa-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </span>
+            <span>My Orders</span>
+          </button>
+
+          <button class="quick-action-btn" onclick="navigateTo('orders', 'active')">
+            <span class="qa-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span>My Services</span>
+          </button>
+
+          <button class="quick-action-btn" onclick="navigateTo('account')">
+            <span class="qa-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </span>
+            <span>Payments</span>
+          </button>
+
+          <button class="quick-action-btn" onclick="openSupportModal()">
+            <span class="qa-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+            </span>
+            <span>Help &amp; Support</span>
+          </button>
+        </div>
+
+        <!-- B. WHY NOVO SERVICES? -->
+        <div class="section-header">
+          <h3 class="section-label">WHY NOVO SERVICES?</h3>
+        </div>
+        <div class="why-grid">
+          <div class="why-item">
+            <div class="why-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </div>
+            <div>
+              <div class="why-title">Easy Online Purchasing</div>
+              <div class="why-sub">Compare plans and configure digital services cleanly in seconds.</div>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="why-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+            </div>
+            <div>
+              <div class="why-title">Reliable Internet Solutions</div>
+              <div class="why-sub">Structured fiber packages tailored for modern homes and offices.</div>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="why-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div class="why-title">Secure Transactions</div>
+              <div class="why-sub">Transparent order summaries and protected checkout workflows.</div>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="why-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+            </div>
+            <div>
+              <div class="why-title">Dedicated Customer Support</div>
+              <div class="why-sub">Responsive technical assistance whenever you need guidance.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. RECENT ACTIVITY -->
+        <div class="section-header">
+          <h3 class="section-label">RECENT ACTIVITY</h3>
+          <button id="clear-activity-btn" class="section-tag" style="display: none; cursor: pointer;" onclick="clearRecentActivity()">Clear History</button>
+        </div>
+        <div class="neo-surface activity-card" id="recent-activity-container"></div>
+
+        <!-- D. SUPPORT SECTION -->
+        <div class="neo-surface support-card">
+          <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="service-icon-orb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 600; color: var(--text-main);">Need assistance?</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">Our team is here to help.</p>
+            </div>
+          </div>
+          <button class="neo-btn-primary" onclick="openSupportModal()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Contact Support</span>
+          </button>
+        </div>
+
+        <!-- E. FOOTER -->
+        <footer class="app-footer">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <img src="https://i.postimg.cc/Zn8r6c81/favicon-logo.png" alt="NOVO SERVICES" />
+              <span>NOVO SERVICES</span>
+            </div>
+            <div class="footer-links">
+              <button class="footer-link-btn" onclick="openLegalModal('about')">About Us</button>
+              <button class="footer-link-btn" onclick="openSupportModal()">Contact Us</button>
+              <button class="footer-link-btn" onclick="openLegalModal('privacy')">Privacy Policy</button>
+              <button class="footer-link-btn" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>&copy; <span id="copyright-year"></span> NOVO SERVICES. All rights reserved.</span>
+            <span>Version 1.06.12.26.01.51.a</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 2: SERVICES HUB
+           ==================================================================== -->
+      <section id="screen-services" class="screen" aria-label="All Services">
+        <div class="subpage-topbar">
+          <h2 style="font-size: 1.25rem; font-weight: 600;">All Digital Services</h2>
+          <span class="section-tag">NOVO Catalog</span>
+        </div>
+
+        <div class="services-grid">
+          <button class="service-card" onclick="openServiceScreen('cloud')">
+            <div class="service-card-top">
+              <div class="service-icon-orb">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </div>
+              <span class="service-arrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-title">Cloud Service</div>
+              <p class="service-card-desc">Explore and purchase cloud storage plans.</p>
+            </div>
+          </button>
+
+          <button class="service-card" onclick="openServiceScreen('wifi')">
+            <div class="service-card-top">
+              <div class="service-icon-orb">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+              </div>
+              <span class="service-arrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-title">Wi-Fi Service</div>
+              <p class="service-card-desc">Discover internet plans for your home or business.</p>
+            </div>
+          </button>
+
+          <button class="service-card" onclick="openServiceScreen('hosting')">
+            <div class="service-card-top">
+              <div class="service-icon-orb">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+              </div>
+              <span class="service-arrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-title">Web Hosting</div>
+              <p class="service-card-desc">Find hosting solutions for your website.</p>
+            </div>
+          </button>
+
+          <div class="service-card is-coming-soon" aria-disabled="true">
+            <div class="service-card-top">
+              <div class="service-icon-orb">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+              </div>
+              <span class="coming-soon-pill">Soon</span>
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-title" style="color: var(--text-secondary);">More Services Coming Soon</div>
+              <p class="service-card-desc">Additional digital services will unlock once launched.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 3: CLOUD SERVICE PAGE
+           ==================================================================== -->
+      <section id="screen-cloud" class="screen" aria-label="Cloud Service">
+        <div class="subpage-topbar">
+          <button class="back-btn" onclick="navigateTo('home')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Back</span>
+          </button>
+          <span class="section-tag">Placeholder Pricing</span>
+        </div>
+
+        <div class="neo-surface service-hero-banner">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div class="service-illustration">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <div>
+              <h2 style="font-size: 1.28rem; font-weight: 600;">Cloud Service</h2>
+              <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 3px;">Encrypted object and file storage built for multi-device synchronization, automated snapshots, and instant retrieval.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-notice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span><strong>Demonstration Notice:</strong> All storage tiers, specifications, and prices below are sample placeholders for frontend preview only. Live cloud storage buckets are not provisioned in this build.</span>
+        </div>
+
+        <div class="benefits-strip">
+          <div class="benefit-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            <span>AES-256 Encryption at Rest</span>
+          </div>
+          <div class="benefit-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Cross-Device Auto Sync</span>
+          </div>
+          <div class="benefit-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>99.95% Target SLA Uptime</span>
+          </div>
+        </div>
+
+        <!-- Filters: Billing Duration & Storage Capacity -->
+        <div class="filter-toolbar">
+          <div class="segmented-group" role="group" aria-label="Billing Duration">
+            <button class="seg-btn active" data-cloud-billing="monthly" onclick="setCloudBilling('monthly')">Monthly Plans</button>
+            <button class="seg-btn" data-cloud-billing="annual" onclick="setCloudBilling('annual')">Annual Plans (Save 15%)</button>
+          </div>
+
+          <div class="segmented-group" role="group" aria-label="Storage Capacity Filter">
+            <button class="seg-btn active" data-cloud-cap="all" onclick="setCloudCap('all')">All Capacities</button>
+            <button class="seg-btn" data-cloud-cap="500GB" onclick="setCloudCap('500GB')">500 GB</button>
+            <button class="seg-btn" data-cloud-cap="2TB" onclick="setCloudCap('2TB')">2 TB</button>
+            <button class="seg-btn" data-cloud-cap="10TB" onclick="setCloudCap('10TB')">10 TB</button>
+          </div>
+        </div>
+
+        <div id="cloud-plans-grid" class="plans-grid"></div>
+
+        <div class="section-header">
+          <h3 class="section-label">CLOUD PLAN COMPARISON (PLACEHOLDER DATA)</h3>
+        </div>
+        <div class="comparison-wrap" id="cloud-comparison-table"></div>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 4: WI-FI INTERNET SERVICES PAGE
+           ==================================================================== -->
+      <section id="screen-wifi" class="screen" aria-label="Wi-Fi Service">
+        <div class="subpage-topbar">
+          <button class="back-btn" onclick="navigateTo('home')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Back</span>
+          </button>
+          <span class="section-tag">Demonstration Plans</span>
+        </div>
+
+        <div class="neo-surface service-hero-banner">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div class="service-illustration">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+            </div>
+            <div>
+              <h2 style="font-size: 1.28rem; font-weight: 600;">Wi-Fi Internet Services</h2>
+              <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 3px;">Symmetric fiber broadband with Wi-Fi 6/6E hardware options for residences and commercial workspaces.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-notice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span><strong>Demonstration Notice:</strong> Internet speeds, pricing, and installation terms shown below are sample demonstration figures. Physical fiber activation requires backend provisioning and field installation.</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="segmented-group" role="group" aria-label="Wi-Fi Plan Category">
+            <button class="seg-btn active" data-wifi-cat="home" onclick="setWifiCategory('home')">Home Wi-Fi</button>
+            <button class="seg-btn" data-wifi-cat="business" onclick="setWifiCategory('business')">Business Wi-Fi</button>
+          </div>
+          <span class="section-tag">30-Day Billing Validity</span>
+        </div>
+
+        <div id="wifi-plans-grid" class="plans-grid"></div>
+
+        <div class="section-header">
+          <h3 class="section-label">WI-FI PLAN COMPARISON (PLACEHOLDER DATA)</h3>
+        </div>
+        <div class="comparison-wrap" id="wifi-comparison-table"></div>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 5: WEB HOSTING PAGE
+           ==================================================================== -->
+      <section id="screen-hosting" class="screen" aria-label="Web Hosting">
+        <div class="subpage-topbar">
+          <button class="back-btn" onclick="navigateTo('home')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Back</span>
+          </button>
+          <span class="section-tag">Placeholder Packages</span>
+        </div>
+
+        <div class="neo-surface service-hero-banner">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div class="service-illustration">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+            </div>
+            <div>
+              <h2 style="font-size: 1.28rem; font-weight: 600;">Web Hosting</h2>
+              <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 3px;">NVMe-powered hosting tiers with SSL certificates, domain mapping, and professional business email.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-notice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span><strong>Demonstration Notice:</strong> Hosting tiers, server allocations, and pricing are placeholder demonstration packages. No live cPanel/server environment is provisioned by this frontend.</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="segmented-group" role="group" aria-label="Hosting Billing Duration">
+            <button class="seg-btn active" data-hosting-billing="monthly" onclick="setHostingBilling('monthly')">Monthly Billing</button>
+            <button class="seg-btn" data-hosting-billing="annual" onclick="setHostingBilling('annual')">Annual Billing</button>
+          </div>
+          <span class="section-tag">Free SSL Included</span>
+        </div>
+
+        <div id="hosting-plans-grid" class="plans-grid"></div>
+
+        <div class="section-header">
+          <h3 class="section-label">HOSTING COMPARISON MATRIX (PLACEHOLDER DATA)</h3>
+        </div>
+        <div class="comparison-wrap" id="hosting-comparison-table"></div>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 6: ORDERS & ACTIVE SERVICES
+           ==================================================================== -->
+      <section id="screen-orders" class="screen" aria-label="My Orders and Services">
+        <div class="subpage-topbar">
+          <h2 style="font-size: 1.25rem; font-weight: 600;">Orders &amp; Services</h2>
+          <div class="segmented-group">
+            <button class="seg-btn active" data-orders-tab="all" onclick="setOrdersTab('all')">My Orders</button>
+            <button class="seg-btn" data-orders-tab="active" onclick="setOrdersTab('active')">My Services</button>
+          </div>
+        </div>
+
+        <div class="demo-notice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Orders placed in this app are saved locally in your browser storage for demonstration purposes.</span>
+        </div>
+
+        <div id="orders-list-container"></div>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 7: USER ACCOUNT
+           ==================================================================== -->
+      <section id="screen-account" class="screen" aria-label="User Account">
+        <div class="subpage-topbar">
+          <h2 style="font-size: 1.25rem; font-weight: 600;">Account</h2>
+          <span class="section-tag">Local Demo Profile</span>
+        </div>
+
+        <div class="neo-surface profile-card">
+          <div class="avatar-orb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div style="flex: 1; min-width: 0;">
+            <div id="profile-name-display" style="font-size: 1.08rem; font-weight: 600; color: var(--text-main);">Aarav Mehta</div>
+            <div id="profile-email-display" style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 2px;">aarav.mehta@novodemo.example</div>
+            <div id="profile-phone-display" style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px;">+91 98200 01924</div>
+          </div>
+          <button class="neo-btn" style="padding: 9px 14px; font-size: 0.8rem;" onclick="openEditProfileModal()">Edit</button>
+        </div>
+
+        <div class="account-menu-list">
+          <button class="account-menu-item" onclick="navigateTo('orders', 'all')">
+            <div class="account-menu-left">
+              <div class="qa-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 0.92rem; font-weight: 600;">My Orders</div>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);">View placed demonstration orders</div>
+              </div>
+            </div>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button class="account-menu-item" onclick="navigateTo('orders', 'active')">
+            <div class="account-menu-left">
+              <div class="qa-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 0.92rem; font-weight: 600;">My Services</div>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);">Manage subscribed cloud, Wi-Fi &amp; hosting items</div>
+              </div>
+            </div>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button class="account-menu-item" onclick="openPaymentsModal()">
+            <div class="account-menu-left">
+              <div class="qa-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 0.92rem; font-weight: 600;">Payment History</div>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);">Invoices &amp; transaction records</div>
+              </div>
+            </div>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button class="account-menu-item" onclick="openSettingsModal()">
+            <div class="account-menu-left">
+              <div class="qa-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 0.92rem; font-weight: 600;">Settings</div>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);">Preferences, app installation &amp; local data</div>
+              </div>
+            </div>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button class="account-menu-item" onclick="openSupportModal()">
+            <div class="account-menu-left">
+              <div class="qa-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 0.92rem; font-weight: 600;">Help &amp; Support</div>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);">Submit an enquiry or reach support</div>
+              </div>
+            </div>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <button class="neo-btn" style="width: 100%; color: var(--error);" onclick="handleDemoLogout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span>Reset Demo Session (Logout)</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-bottom-nav" aria-label="Bottom Navigation">
+    <button class="nav-tab active" data-nav="home" onclick="navigateTo('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Home</span>
+    </button>
+
+    <button class="nav-tab" data-nav="services" onclick="navigateTo('services')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+      <span>Services</span>
+    </button>
+
+    <button class="nav-tab" data-nav="orders" onclick="navigateTo('orders')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h6"/><path d="M19 13v6"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>
+      <span>Orders</span>
+    </button>
+
+    <button class="nav-tab" data-nav="account" onclick="navigateTo('account')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Account</span>
+    </button>
+  </nav>
+
+  <!-- REUSABLE NEOMORPHISM MODAL -->
+  <div id="app-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleBackdropClick(event)">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Modal</h3>
+        <button class="neo-icon-btn" style="width: 36px; height: 36px;" onclick="closeModal()" aria-label="Close modal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    /* ==========================================================================
+       1. INLINE PWA MANIFEST & SERVICE WORKER INITIALIZATION
+       ========================================================================== */
+    let deferredInstallPrompt = null;
+
+    (function initPWA() {
+      try {
+        const manifestObj = {
+          name: 'NOVO SERVICES',
+          short_name: 'NOVO',
+          description: 'Online Cloud Purchase Platform & Wi-Fi Internet Services',
+          start_url: window.location.href,
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          background_color: '#E9EEF2',
+          theme_color: '#E9EEF2',
+          icons: [
+            {
+              src: 'https://i.postimg.cc/52nSPnhc/app-logo.png',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any maskable'
+            },
+            {
+              src: 'https://i.postimg.cc/52nSPnhc/app-logo.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('dynamic-manifest');
+        if (manifestLink) manifestLink.setAttribute('href', manifestURL);
+      } catch (e) {
+        // Manifest Blob fallback safely ignored on restricted origins
+      }
+
+      // Attempt inline Service Worker registration where browser scope permits
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        try {
+          const swCode = `
+            const CACHE_NAME = 'novo-services-v1';
+            self.addEventListener('install', (event) => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              event.respondWith(
+                fetch(event.request).catch(() => caches.match(event.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {
+            // Browsers restrict Blob-scoped service workers by design; fail silently without breaking UI
+          });
+        } catch (err) {
+          // Safe fallback
+        }
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!localStorage.getItem('novo_install_dismissed')) {
+          document.getElementById('install-banner').classList.add('visible');
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        document.getElementById('install-banner').classList.remove('visible');
+        showToast('NOVO SERVICES added to your home screen.', 'success');
+      });
+
+      // Show iOS Safari banner once if not standalone and not dismissed
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isIOS && !isStandalone && !localStorage.getItem('novo_install_dismissed')) {
+        document.getElementById('install-banner').classList.add('visible');
+      }
+    })();
+
+    function dismissInstallBanner() {
+      localStorage.setItem('novo_install_dismissed', '1');
+      document.getElementById('install-banner').classList.remove('visible');
+    }
+
+    async function triggerInstallFlow() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        showToast('NOVO SERVICES is already running in app mode.', 'info');
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Installing NOVO SERVICES...', 'success');
+        } else {
+          showToast('Installation cancelled.', 'info');
+        }
+        deferredInstallPrompt = null;
+        document.getElementById('install-banner').classList.remove('visible');
+        return;
+      }
+
+      // Provide accurate, honest browser guidance (iOS Safari or single-file hosting)
+      openModal('Add to Home Screen', `
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+          <img src="https://i.postimg.cc/52nSPnhc/app-logo.png" alt="NOVO SERVICES Icon" style="width: 52px; height: 52px; object-fit: contain;" />
+          <div>
+            <div style="font-weight: 600; font-size: 0.98rem;">Install NOVO SERVICES</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Launch directly from your home screen</div>
+          </div>
+        </div>
+        <div class="neo-inset" style="padding: 15px; margin-bottom: 16px; font-size: 0.84rem; line-height: 1.55;">
+          <div style="font-weight: 600; color: var(--primary); margin-bottom: 6px;">iPhone &amp; iPad (Safari):</div>
+          <ol style="padding-left: 18px; margin-bottom: 12px;">
+            <li>Tap the <strong>Share</strong> button in Safari's toolbar.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Confirm the name <strong>NOVO SERVICES</strong> and tap <strong>Add</strong>.</li>
+          </ol>
+          <div style="font-weight: 600; color: var(--primary); margin-bottom: 6px;">Desktop &amp; Android Browsers:</div>
+          <p style="color: var(--text-secondary);">Open the browser menu (three dots) and select <strong>Install App</strong> or <strong>Add to Home Screen</strong>. Note: Automatic install prompts require HTTPS or localhost hosting.</p>
+        </div>
+        <button class="neo-btn-solid" style="width: 100%;" onclick="closeModal()">Got It</button>
+      `);
+    }
+
+    /* ==========================================================================
+       2. SECURITY & FRONTEND CONTENT DETERRENTS
+       ========================================================================== */
+    (function initContentProtection() {
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        e.preventDefault();
+      });
+
+      document.addEventListener('copy', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        e.preventDefault();
+      });
+
+      document.addEventListener('cut', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        e.preventDefault();
+      });
+
+      document.addEventListener('dragstart', (e) => {
+        if (e.target.tagName === 'IMG') {
+          e.preventDefault();
+        }
+      });
+
+      // Prevent Safari gesture pinch-zoom where supported
+      document.addEventListener('gesturestart', (e) => {
+        e.preventDefault();
+      });
+
+      // Prevent double-tap zoom while keeping interactive taps responsive
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 280) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+    })();
+
+    /* ==========================================================================
+       3. DYNAMIC GREETING ENGINE (MORNING / AFTERNOON / EVENING / NIGHT)
+       ========================================================================== */
+    const GREETING_ICONS = {
+      morning: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>`,
+      afternoon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
+      evening: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>`,
+      night: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`
+    };
+
+    function updateDynamicGreeting() {
+      const hour = new Date().getHours();
+      let greeting = 'Good Morning';
+      let iconSvg = GREETING_ICONS.morning;
+
+      if (hour >= 5 && hour < 12) {
+        greeting = 'Good Morning';
+        iconSvg = GREETING_ICONS.morning;
+      } else if (hour >= 12 && hour < 17) {
+        greeting = 'Good Afternoon';
+        iconSvg = GREETING_ICONS.afternoon;
+      } else if (hour >= 17 && hour < 21) {
+        greeting = 'Good Evening';
+        iconSvg = GREETING_ICONS.evening;
+      } else {
+        greeting = 'Good Night';
+        iconSvg = GREETING_ICONS.night;
+      }
+
+      document.getElementById('greeting-text').textContent = greeting;
+      document.getElementById('greeting-icon').innerHTML = iconSvg;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updateDynamicGreeting();
+    });
+
+    /* ==========================================================================
+       4. CATALOG DATA (PLACEHOLDER DEMONSTRATION PLANS)
+       ========================================================================== */
+    const CLOUD_PLANS = [
+      {
+        id: 'cloud-500',
+        service: 'Cloud Service',
+        name: 'Novo Cloud Essential',
+        capacity: '500GB',
+        monthlyPrice: 9.99,
+        annualPrice: 99.90,
+        badge: 'Starter Tier',
+        featured: false,
+        features: [
+          '500 GB NVMe Cloud Storage (Placeholder)',
+          'Up to 3 Synced Devices',
+          'AES-256 Encryption & 30-Day File Versioning',
+          'Standard Support Desk Access'
+        ],
+        comparison: {
+          storage: '500 GB',
+          devices: '3 Devices',
+          versioning: '30 Days',
+          bandwidth: '1 TB / mo'
+        }
+      },
+      {
+        id: 'cloud-2tb',
+        service: 'Cloud Service',
+        name: 'Novo Cloud Pro',
+        capacity: '2TB',
+        monthlyPrice: 19.99,
+        annualPrice: 199.90,
+        badge: 'Most Selected',
+        featured: true,
+        features: [
+          '2 TB High-Throughput Storage (Placeholder)',
+          'Unlimited Synced Devices',
+          '90-Day Snapshot Recovery & Zero-Knowledge Vault',
+          'Priority Technical Support'
+        ],
+        comparison: {
+          storage: '2 TB',
+          devices: 'Unlimited',
+          versioning: '90 Days',
+          bandwidth: '5 TB / mo'
+        }
+      },
+      {
+        id: 'cloud-10tb',
+        service: 'Cloud Service',
+        name: 'Novo Cloud Enterprise',
+        capacity: '10TB',
+        monthlyPrice: 49.99,
+        annualPrice: 499.90,
+        badge: 'Team Scale',
+        featured: false,
+        features: [
+          '10 TB Dedicated Pool Storage (Placeholder)',
+          'Up to 15 Team Seats with Role Controls',
+          '1-Year Immutable Backup Retention',
+          '24/7 Dedicated Account Engineer'
+        ],
+        comparison: {
+          storage: '10 TB',
+          devices: '15 Team Seats',
+          versioning: '365 Days',
+          bandwidth: '20 TB / mo'
+        }
+      }
+    ];
+
+    const WIFI_PLANS = [
+      {
+        id: 'wifi-home-150',
+        service: 'Wi-Fi Service',
+        category: 'home',
+        name: 'Fiber Home 150',
+        speed: '150 Mbps',
+        monthlyPrice: 29.00,
+        validity: '30 Days',
+        data: 'Unlimited (FUP 3.3 TB)',
+        router: 'Dual-Band Wi-Fi 6 Router Included',
+        installation: 'Standard Setup (Placeholder)',
+        badge: 'Everyday Home',
+        featured: false,
+        features: [
+          '150 Mbps Symmetric Fiber Speed (Demo)',
+          'Unlimited Data Allowance (3.3 TB FUP)',
+          'Dual-Band Wi-Fi 6 Router Included',
+          '48-Hour Scheduled Installation'
+        ]
+      },
+      {
+        id: 'wifi-home-500',
+        service: 'Wi-Fi Service',
+        category: 'home',
+        name: 'Fiber Home Ultra 500',
+        speed: '500 Mbps',
+        monthlyPrice: 49.00,
+        validity: '30 Days',
+        data: 'Unlimited (No Speed Throttle)',
+        router: 'Wi-Fi 6E Mesh Router Included',
+        installation: 'Zero-Fee Priority Installation',
+        badge: 'Popular Home',
+        featured: true,
+        features: [
+          '500 Mbps Low-Latency Fiber (Demo)',
+          'True Unlimited Monthly Data',
+          'Wi-Fi 6E Whole-Home Router Included',
+          'Zero Installation Charge'
+        ]
+      },
+      {
+        id: 'wifi-home-1000',
+        service: 'Wi-Fi Service',
+        category: 'home',
+        name: 'Fiber Home Gigabit',
+        speed: '1 Gbps',
+        monthlyPrice: 79.00,
+        validity: '30 Days',
+        data: 'Unlimited + Static IP Option',
+        router: 'Tri-Band Wi-Fi 6E Mesh (2 Nodes)',
+        installation: 'Same-Day Express Installation',
+        badge: 'Maximum Speed',
+        featured: false,
+        features: [
+          '1000 Mbps (1 Gbps) Fiber Line (Demo)',
+          'Unlimited Data + Optional Static IPv4',
+          '2-Node Tri-Band Wi-Fi 6E Mesh Kit',
+          'Express Installation & Priority SLA'
+        ]
+      },
+      {
+        id: 'wifi-biz-300',
+        service: 'Wi-Fi Service',
+        category: 'business',
+        name: 'Novo Biz Fiber 300',
+        speed: '300 Mbps',
+        monthlyPrice: 89.00,
+        validity: '30 Days',
+        data: 'Unlimited Enterprise Data',
+        router: 'Enterprise Gateway + Guest VLAN',
+        installation: 'Site Survey & Rack Termination',
+        badge: 'Small Office',
+        featured: false,
+        features: [
+          '300 Mbps Dedicated Contention Ratio (Demo)',
+          '1 Static IPv4 Address Included',
+          'Managed Enterprise Wi-Fi 6 Access Point',
+          '4-Hour On-Site Support Response'
+        ]
+      },
+      {
+        id: 'wifi-biz-1000',
+        service: 'Wi-Fi Service',
+        category: 'business',
+        name: 'Novo Biz Leased 1G',
+        speed: '1 Gbps',
+        monthlyPrice: 179.00,
+        validity: '30 Days',
+        data: 'Unmetered Symmetric Pipe',
+        router: 'Dual-WAN Failover Router',
+        installation: 'Dedicated Fiber Drop & SLA',
+        badge: 'Business Flagship',
+        featured: true,
+        features: [
+          '1 Gbps 1:1 Symmetric Bandwidth (Demo)',
+          '/29 Static IP Block Included',
+          'Dual-WAN Automatic Failover Gateway',
+          '99.9% Uptime SLA Guarantee'
+        ]
+      },
+      {
+        id: 'wifi-biz-2000',
+        service: 'Wi-Fi Service',
+        category: 'business',
+        name: 'Novo Campus 2G',
+        speed: '2 Gbps',
+        monthlyPrice: 299.00,
+        validity: '30 Days',
+        data: 'Unmetered Multi-Floor Mesh',
+        router: 'Multi-AP Cloud Controller Kit',
+        installation: 'Custom Cabling & NOC Monitoring',
+        badge: 'Multi-Floor Office',
+        featured: false,
+        features: [
+          '2 Gbps Multi-Gigabit Fiber Link (Demo)',
+          'Cloud-Managed Multi-AP Wi-Fi Coverage',
+          '24/7 Proactive NOC Telemetry',
+          'Dedicated Technical Account Manager'
+        ]
+      }
+    ];
+
+    const HOSTING_PLANS = [
+      {
+        id: 'host-shared',
+        service: 'Web Hosting',
+        tier: 'Shared Hosting',
+        name: 'Shared Web Starter',
+        monthlyPrice: 6.99,
+        annualPrice: 69.90,
+        badge: 'Shared Hosting',
+        featured: false,
+        features: [
+          '25 GB Pure NVMe SSD Storage (Placeholder)',
+          '250 GB Monthly Bandwidth',
+          'Free Auto-Renewing SSL Certificate',
+          '1 Custom Domain Mapping & 5 Email Accounts'
+        ],
+        comparison: {
+          storage: '25 GB NVMe',
+          bandwidth: '250 GB / mo',
+          ssl: 'Free Let\'s Encrypt SSL',
+          domain: '1 Website + 5 Emails'
+        }
+      },
+      {
+        id: 'host-wp',
+        service: 'Web Hosting',
+        tier: 'WordPress Hosting',
+        name: 'Managed WordPress Pro',
+        monthlyPrice: 14.99,
+        annualPrice: 149.90,
+        badge: 'WordPress Hosting',
+        featured: true,
+        features: [
+          '80 GB NVMe Storage + LiteSpeed Cache (Demo)',
+          'Unmetered Fair-Use Bandwidth',
+          'Wildcard SSL + Staging Environment',
+          'Free 1st-Year Domain + 25 Business Mailboxes'
+        ],
+        comparison: {
+          storage: '80 GB NVMe',
+          bandwidth: 'Unmetered',
+          ssl: 'Free Wildcard SSL',
+          domain: '5 Sites + 25 Emails'
+        }
+      },
+      {
+        id: 'host-biz',
+        service: 'Web Hosting',
+        tier: 'Business Hosting',
+        name: 'Business Cloud Node',
+        monthlyPrice: 34.99,
+        annualPrice: 349.90,
+        badge: 'Business Hosting',
+        featured: false,
+        features: [
+          '200 GB Dedicated NVMe + 4 vCPU Cores (Demo)',
+          'Unmetered Global CDN Bandwidth',
+          'Dedicated IP + Extended Validation SSL Ready',
+          'Unlimited Domains + 100 Enterprise Mailboxes'
+        ],
+        comparison: {
+          storage: '200 GB NVMe',
+          bandwidth: 'Unmetered + CDN',
+          ssl: 'Wildcard + Dedicated IP',
+          domain: 'Unlimited + 100 Emails'
+        }
+      }
+    ];
+
+    /* ==========================================================================
+       5. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'Aarav Mehta',
+        email: 'aarav.mehta@novodemo.example',
+        phone: '+91 98200 01924'
+      },
+      orders: [],
+      activity: [],
+      notifications: [
+        {
+          id: 'welcome-notif',
+          title: 'Welcome to NOVO SERVICES',
+          message: 'Explore Cloud Storage, Wi-Fi Internet, and Web Hosting demonstration plans.',
+          time: 'Just now',
+          unread: true
+        }
+      ],
+      settings: {
+        orderAlerts: true,
+        compactCards: false
+      }
+    };
+
+    let appState = loadState();
+    let cloudBilling = 'monthly';
+    let cloudCapFilter = 'all';
+    let wifiCategory = 'home';
+    let hostingBilling = 'monthly';
+    let ordersTab = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('novo_services_state_v1');
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          activity: Array.isArray(parsed.activity) ? parsed.activity : [],
+          notifications: Array.isArray(parsed.notifications) ? parsed.notifications : DEFAULT_STATE.notifications,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('novo_services_state_v1', JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function recordActivity(type, title, detail) {
+      const entry = {
+        id: 'act-' + Date.now(),
+        type,
+        title,
+        detail,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      appState.activity = [entry, ...appState.activity.filter(a => a.title !== title)].slice(0, 6);
+      saveState();
+      renderRecentActivity();
+    }
+
+    function clearRecentActivity() {
+      appState.activity = [];
+      saveState();
+      renderRecentActivity();
+      showToast('Recent activity cleared.', 'info');
+    }
+
+    /* ==========================================================================
+       6. NAVIGATION & SCREEN ROUTER
+       ========================================================================== */
+    function navigateTo(screenKey, optionalParam) {
+      const targetId = 'screen-' + screenKey;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      targetEl.classList.add('active');
+
+      // Highlight bottom nav and desktop sidebar
+      const topNavKey = ['cloud', 'wifi', 'hosting'].includes(screenKey) ? 'services' : screenKey;
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === topNavKey);
+      });
+
+      if (screenKey === 'orders') {
+        if (optionalParam) ordersTab = optionalParam;
+        renderOrdersScreen();
+      } else if (screenKey === 'account') {
+        renderProfileDisplay();
+      } else if (screenKey === 'home') {
+        renderRecentActivity();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openServiceScreen(serviceKey) {
+      if (serviceKey === 'cloud') {
+        recordActivity('view', 'Viewed Cloud Service', 'Explored cloud storage plans');
+        renderCloudPlans();
+        navigateTo('cloud');
+      } else if (serviceKey === 'wifi') {
+        recordActivity('view', 'Viewed Wi-Fi Service', 'Browsed home & business fiber plans');
+        renderWifiPlans();
+        navigateTo('wifi');
+      } else if (serviceKey === 'hosting') {
+        recordActivity('view', 'Viewed Web Hosting', 'Checked shared, WordPress & business hosting');
+        renderHostingPlans();
+        navigateTo('hosting');
+      }
+    }
+
+    /* ==========================================================================
+       7. RENDERERS: CLOUD, WI-FI, HOSTING & COMPARISON TABLES
+       ========================================================================== */
+    const CHECK_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+    function setCloudBilling(mode) {
+      cloudBilling = mode;
+      document.querySelectorAll('[data-cloud-billing]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-cloud-billing') === mode);
+      });
+      renderCloudPlans();
+    }
+
+    function setCloudCap(cap) {
+      cloudCapFilter = cap;
+      document.querySelectorAll('[data-cloud-cap]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-cloud-cap') === cap);
+      });
+      renderCloudPlans();
+    }
+
+    function renderCloudPlans() {
+      const grid = document.getElementById('cloud-plans-grid');
+      const filtered = cloudCapFilter === 'all'
+        ? CLOUD_PLANS
+        : CLOUD_PLANS.filter((p) => p.capacity === cloudCapFilter);
+
+      grid.innerHTML = filtered.map((plan) => {
+        const price = cloudBilling === 'monthly' ? plan.monthlyPrice : plan.annualPrice;
+        const cycle = cloudBilling === 'monthly' ? '/ month (demo)' : '/ year (demo)';
+        return `
+          <article class="plan-card ${plan.featured ? 'is-featured' : ''}">
+            <div>
+              <span class="plan-badge">${plan.badge}</span>
+              <h4 class="plan-headline">${plan.capacity} &mdash; ${plan.name}</h4>
+              <div class="plan-price-row">
+                <span class="plan-price">$${price.toFixed(2)}</span>
+                <span class="plan-cycle">${cycle}</span>
+              </div>
+            </div>
+            <ul class="plan-specs-list">
+              ${plan.features.map((f) => `<li>${CHECK_ICON}<span>${f}</span></li>`).join('')}
+            </ul>
+            <button class="${plan.featured ? 'neo-btn-solid' : 'neo-btn-primary'}" style="width: 100%;" onclick="openCheckoutModal('cloud', '${plan.id}', '${cloudBilling}')">
+              <span>Select Cloud Plan</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      // Comparison Table
+      const compEl = document.getElementById('cloud-comparison-table');
+      compEl.innerHTML = `
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              ${CLOUD_PLANS.map((p) => `<th>${p.name}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Storage Capacity</td>
+              ${CLOUD_PLANS.map((p) => `<td>${p.comparison.storage}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Device Access</td>
+              ${CLOUD_PLANS.map((p) => `<td>${p.comparison.devices}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Snapshot Retention</td>
+              ${CLOUD_PLANS.map((p) => `<td>${p.comparison.versioning}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Transfer Quota</td>
+              ${CLOUD_PLANS.map((p) => `<td>${p.comparison.bandwidth}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Sample Price</td>
+              ${CLOUD_PLANS.map((p) => `<td style="color: var(--primary); font-weight: 600;">$${(cloudBilling === 'monthly' ? p.monthlyPrice : p.annualPrice).toFixed(2)}</td>`).join('')}
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function setWifiCategory(cat) {
+      wifiCategory = cat;
+      document.querySelectorAll('[data-wifi-cat]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-wifi-cat') === cat);
+      });
+      renderWifiPlans();
+    }
+
+    function renderWifiPlans() {
+      const grid = document.getElementById('wifi-plans-grid');
+      const list = WIFI_PLANS.filter((p) => p.category === wifiCategory);
+
+      grid.innerHTML = list.map((plan) => `
+        <article class="plan-card ${plan.featured ? 'is-featured' : ''}">
+          <div>
+            <span class="plan-badge">${plan.badge}</span>
+            <div style="font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); margin-top: 8px;">${plan.name}</div>
+            <h4 class="plan-headline" style="color: var(--primary);">${plan.speed}</h4>
+            <div class="plan-price-row">
+              <span class="plan-price" style="color: var(--text-main);">$${plan.monthlyPrice.toFixed(2)}</span>
+              <span class="plan-cycle">/ ${plan.validity} (demo)</span>
+            </div>
+          </div>
+          <ul class="plan-specs-list">
+            <li>${CHECK_ICON}<span><strong>Data:</strong> ${plan.data}</span></li>
+            <li>${CHECK_ICON}<span><strong>Router:</strong> ${plan.router}</span></li>
+            <li>${CHECK_ICON}<span><strong>Installation:</strong> ${plan.installation}</span></li>
+            <li>${CHECK_ICON}<span><strong>Validity:</strong> ${plan.validity}</span></li>
+          </ul>
+          <button class="${plan.featured ? 'neo-btn-solid' : 'neo-btn-primary'}" style="width: 100%;" onclick="openCheckoutModal('wifi', '${plan.id}', 'monthly')">
+            <span>Enquire / Order Plan</span>
+          </button>
+        </article>
+      `).join('');
+
+      const compEl = document.getElementById('wifi-comparison-table');
+      compEl.innerHTML = `
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              ${list.map((p) => `<th>${p.name}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Peak Speed</td>
+              ${list.map((p) => `<td style="color: var(--primary); font-weight: 600;">${p.speed}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Data Allowance</td>
+              ${list.map((p) => `<td>${p.data}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Hardware Included</td>
+              ${list.map((p) => `<td>${p.router}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Installation</td>
+              ${list.map((p) => `<td>${p.installation}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Monthly Price</td>
+              ${list.map((p) => `<td style="font-weight: 600;">$${p.monthlyPrice.toFixed(2)}</td>`).join('')}
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function setHostingBilling(mode) {
+      hostingBilling = mode;
+      document.querySelectorAll('[data-hosting-billing]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-hosting-billing') === mode);
+      });
+      renderHostingPlans();
+    }
+
+    function renderHostingPlans() {
+      const grid = document.getElementById('hosting-plans-grid');
+      grid.innerHTML = HOSTING_PLANS.map((plan) => {
+        const price = hostingBilling === 'monthly' ? plan.monthlyPrice : plan.annualPrice;
+        const cycle = hostingBilling === 'monthly' ? '/ month (demo)' : '/ year (demo)';
+        return `
+          <article class="plan-card ${plan.featured ? 'is-featured' : ''}">
+            <div>
+              <span class="plan-badge">${plan.tier}</span>
+              <h4 class="plan-headline">${plan.name}</h4>
+              <div class="plan-price-row">
+                <span class="plan-price">$${price.toFixed(2)}</span>
+                <span class="plan-cycle">${cycle}</span>
+              </div>
+            </div>
+            <ul class="plan-specs-list">
+              ${plan.features.map((f) => `<li>${CHECK_ICON}<span>${f}</span></li>`).join('')}
+            </ul>
+            <button class="${plan.featured ? 'neo-btn-solid' : 'neo-btn-primary'}" style="width: 100%;" onclick="openCheckoutModal('hosting', '${plan.id}', '${hostingBilling}')">
+              <span>Select Hosting Plan</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      const compEl = document.getElementById('hosting-comparison-table');
+      compEl.innerHTML = `
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Resource</th>
+              ${HOSTING_PLANS.map((p) => `<th>${p.tier}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NVMe Storage</td>
+              ${HOSTING_PLANS.map((p) => `<td>${p.comparison.storage}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Bandwidth</td>
+              ${HOSTING_PLANS.map((p) => `<td>${p.comparison.bandwidth}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>SSL Certificate</td>
+              ${HOSTING_PLANS.map((p) => `<td>${p.comparison.ssl}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Domain &amp; Email</td>
+              ${HOSTING_PLANS.map((p) => `<td>${p.comparison.domain}</td>`).join('')}
+            </tr>
+            <tr>
+              <td>Sample Price</td>
+              ${HOSTING_PLANS.map((p) => `<td style="color: var(--primary); font-weight: 600;">$${(hostingBilling === 'monthly' ? p.monthlyPrice : p.annualPrice).toFixed(2)}</td>`).join('')}
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    /* ==========================================================================
+       8. CHECKOUT / ENQUIRY MODAL & ORDER PERSISTENCE
+       ========================================================================== */
+    function findPlanById(serviceType, planId) {
+      if (serviceType === 'cloud') return CLOUD_PLANS.find((p) => p.id === planId);
+      if (serviceType === 'wifi') return WIFI_PLANS.find((p) => p.id === planId);
+      if (serviceType === 'hosting') return HOSTING_PLANS.find((p) => p.id === planId);
+      return null;
+    }
+
+    function openCheckoutModal(serviceType, planId, billingCycle) {
+      const plan = findPlanById(serviceType, planId);
+      if (!plan) return;
+
+      const unitPrice = serviceType === 'wifi'
+        ? plan.monthlyPrice
+        : (billingCycle === 'annual' ? plan.annualPrice : plan.monthlyPrice);
+      const cycleLabel = serviceType === 'wifi' ? 'Monthly (30 Days)' : (billingCycle === 'annual' ? 'Annual' : 'Monthly');
+
+      openModal('Review Demonstration Order', `
+        <div class="neo-inset" style="padding: 16px; margin-bottom: 16px;">
+          <div style="font-size: 0.74rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em;">${plan.service}</div>
+          <div style="font-size: 1.08rem; font-weight: 600; margin-top: 3px;">${plan.name}</div>
+          <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.85rem; color: var(--text-secondary);">
+            <span>Billing Cycle: <strong style="color: var(--text-main);">${cycleLabel}</strong></span>
+            <span>Placeholder Total: <strong style="color: var(--primary);">$${unitPrice.toFixed(2)}</strong></span>
+          </div>
+        </div>
+
+        <form onsubmit="submitDemoOrder(event, '${serviceType}', '${plan.id}', '${cycleLabel}', ${unitPrice})">
+          <div class="form-field">
+            <label class="form-label" for="checkout-name">Account Holder Name</label>
+            <input id="checkout-name" class="neo-input" type="text" required value="${escapeHtml(appState.profile.name)}" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="checkout-email">Confirmation Email</label>
+            <input id="checkout-email" class="neo-input" type="email" required value="${escapeHtml(appState.profile.email)}" />
+          </div>
+          ${serviceType === 'wifi' ? `
+            <div class="form-field">
+              <label class="form-label" for="checkout-address">Installation Area / City (Demo)</label>
+              <input id="checkout-address" class="neo-input" type="text" required placeholder="e.g. Bandra West, Mumbai" />
+            </div>
+          ` : ''}
+          <p style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.45;">
+            No real payment will be charged. Submitting records a sample order locally in your NOVO SERVICES dashboard.
+          </p>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="neo-btn" style="flex: 1;" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="neo-btn-solid" style="flex: 1.4;">Confirm Demo Order</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitDemoOrder(e, serviceType, planId, cycleLabel, amount) {
+      e.preventDefault();
+      const plan = findPlanById(serviceType, planId);
+      if (!plan) return;
+
+      const orderId = 'NV-' + Math.floor(100000 + Math.random() * 900000);
+      const newOrder = {
+        id: orderId,
+        service: plan.service,
+        planName: plan.name,
+        cycle: cycleLabel,
+        amount: amount,
+        status: 'Demo Recorded',
+        date: new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+      };
+
+      appState.orders.unshift(newOrder);
+      appState.notifications.unshift({
+        id: 'notif-' + Date.now(),
+        title: `Order ${orderId} Recorded`,
+        message: `${plan.name} (${cycleLabel}) added to your local demo orders.`,
+        time: 'Just now',
+        unread: true
+      });
+      saveState();
+
+      recordActivity('order', `Ordered ${plan.name}`, `${orderId} • $${amount.toFixed(2)} (${cycleLabel})`);
+      updateNotifBadge();
+      closeModal();
+      showToast(`Demo order ${orderId} confirmed for ${plan.name}.`, 'success');
+    }
+
+    /* ==========================================================================
+       9. RECENT ACTIVITY & ORDERS RENDERING
+       ========================================================================== */
+    function renderRecentActivity() {
+      const container = document.getElementById('recent-activity-container');
+      const clearBtn = document.getElementById('clear-activity-btn');
+
+      if (!appState.activity || appState.activity.length === 0) {
+        clearBtn.style.display = 'none';
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="empty-state-title">No Recent Activity Yet</div>
+            <p class="empty-state-desc">Browse Cloud Storage, Wi-Fi Internet, or Web Hosting plans to see your recent interactions and order updates here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      clearBtn.style.display = 'inline-block';
+      container.innerHTML = `
+        <div class="activity-list">
+          ${appState.activity.map((item) => `
+            <div class="activity-row">
+              <div class="activity-meta">
+                <div class="activity-dot">
+                  ${item.type === 'order'
+                    ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                    : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`}
+                </div>
+                <div style="min-width: 0;">
+                  <div style="font-size: 0.88rem; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(item.title)}</div>
+                  <div style="font-size: 0.77rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(item.detail)}</div>
+                </div>
+              </div>
+              <span class="status-pill">${escapeHtml(item.timestamp)}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function setOrdersTab(tab) {
+      ordersTab = tab;
+      document.querySelectorAll('[data-orders-tab]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-orders-tab') === tab);
+      });
+      renderOrdersScreen();
+    }
+
+    function renderOrdersScreen() {
+      document.querySelectorAll('[data-orders-tab]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-orders-tab') === ordersTab);
+      });
+
+      const container = document.getElementById('orders-list-container');
+      if (!appState.orders || appState.orders.length === 0) {
+        container.innerHTML = `
+          <div class="neo-surface" style="padding: 26px 20px;">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div class="empty-state-title">${ordersTab === 'active' ? 'No Subscribed Demo Services' : 'No Orders Placed Yet'}</div>
+              <p class="empty-state-desc" style="margin-bottom: 16px;">Select any plan from Cloud Service, Wi-Fi Service, or Web Hosting to test the order workflow.</p>
+              <button class="neo-btn-primary" onclick="navigateTo('services')">Browse Services</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          ${appState.orders.map((ord) => `
+            <div class="neo-surface" style="padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                  <span style="font-size: 0.74rem; font-weight: 600; color: var(--primary);">${escapeHtml(ord.id)}</span>
+                  <span style="font-size: 0.74rem; color: var(--text-secondary);">&bull; ${escapeHtml(ord.service)}</span>
+                </div>
+                <div style="font-size: 1rem; font-weight: 600; color: var(--text-main);">${escapeHtml(ord.planName)}</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">${escapeHtml(ord.cycle)} &bull; ${escapeHtml(ord.date)}</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 1.05rem; font-weight: 600; color: var(--text-main); margin-bottom: 5px;">$${Number(ord.amount).toFixed(2)}</div>
+                <span class="status-pill">${escapeHtml(ord.status)}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       10. SEARCH ENGINE (SERVICES + CLOUD + WI-FI + HOSTING PLANS)
+       ========================================================================== */
+    const SEARCH_INDEX = [
+      { title: 'Cloud Service', subtitle: 'Explore and purchase cloud storage plans', type: 'Service', action: () => openServiceScreen('cloud') },
+      { title: 'Wi-Fi Service', subtitle: 'Discover internet plans for your home or business', type: 'Service', action: () => openServiceScreen('wifi') },
+      { title: 'Web Hosting', subtitle: 'Find hosting solutions for your website', type: 'Service', action: () => openServiceScreen('hosting') },
+      ...CLOUD_PLANS.map((p) => ({
+        title: `${p.name} (${p.capacity})`,
+        subtitle: `Cloud Storage • $${p.monthlyPrice.toFixed(2)}/mo placeholder`,
+        type: 'Cloud Plan',
+        action: () => openServiceScreen('cloud')
+      })),
+      ...WIFI_PLANS.map((p) => ({
+        title: `${p.name} — ${p.speed}`,
+        subtitle: `${p.category === 'home' ? 'Home Wi-Fi' : 'Business Wi-Fi'} • $${p.monthlyPrice.toFixed(2)}/mo`,
+        type: 'Wi-Fi Plan',
+        action: () => {
+          wifiCategory = p.category;
+          openServiceScreen('wifi');
+          setWifiCategory(p.category);
+        }
+      })),
+      ...HOSTING_PLANS.map((p) => ({
+        title: `${p.name} (${p.tier})`,
+        subtitle: `Web Hosting • $${p.monthlyPrice.toFixed(2)}/mo placeholder`,
+        type: 'Hosting Plan',
+        action: () => openServiceScreen('hosting')
+      }))
+    ];
+
+    const searchInputEl = document.getElementById('global-search-input');
+    const searchClearEl = document.getElementById('search-clear-btn');
+    const searchResultsEl = document.getElementById('search-results-panel');
+
+    searchInputEl.addEventListener('input', () => {
+      const q = searchInputEl.value.trim();
+      searchClearEl.classList.toggle('visible', q.length > 0);
+      if (!q) {
+        searchResultsEl.classList.remove('open');
+        searchResultsEl.innerHTML = '';
+        return;
+      }
+
+      const lower = q.toLowerCase();
+      const matches = SEARCH_INDEX.filter(
+        (item) => item.title.toLowerCase().includes(lower) || item.subtitle.toLowerCase().includes(lower) || item.type.toLowerCase().includes(lower)
+      );
+
+      searchResultsEl.classList.add('open');
+      if (matches.length === 0) {
+        searchResultsEl.innerHTML = `
+          <div style="text-align: center; padding: 18px 10px;">
+            <div style="font-size: 0.92rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px;">No matching plans or services</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Try searching for "Cloud", "500 Mbps", "WordPress", "2TB", or "Business".</div>
+          </div>
+        `;
+        return;
+      }
+
+      searchResultsEl.innerHTML = matches.slice(0, 6).map((m, idx) => `
+        <button class="search-result-item" onclick="executeSearchAction(${idx}, '${escapeHtml(lower)}')">
+          <div style="min-width: 0;">
+            <div style="font-size: 0.9rem; font-weight: 600; color: var(--text-main);">${escapeHtml(m.title)}</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary);">${escapeHtml(m.subtitle)}</div>
+          </div>
+          <span class="status-pill">${escapeHtml(m.type)}</span>
+        </button>
+      `).join('');
+    });
+
+    function executeSearchAction(idx, lowerQuery) {
+      const matches = SEARCH_INDEX.filter(
+        (item) => item.title.toLowerCase().includes(lowerQuery) || item.subtitle.toLowerCase().includes(lowerQuery) || item.type.toLowerCase().includes(lowerQuery)
+      );
+      if (matches[idx]) {
+        clearSearch();
+        matches[idx].action();
+      }
+    }
+
+    function clearSearch() {
+      searchInputEl.value = '';
+      searchClearEl.classList.remove('visible');
+      searchResultsEl.classList.remove('open');
+      searchResultsEl.innerHTML = '';
+    }
+
+    /* ==========================================================================
+       11. ACCOUNT, NOTIFICATIONS, SUPPORT & LEGAL MODALS
+       ========================================================================== */
+    function renderProfileDisplay() {
+      document.getElementById('profile-name-display').textContent = appState.profile.name;
+      document.getElementById('profile-email-display').textContent = appState.profile.email;
+      document.getElementById('profile-phone-display').textContent = appState.profile.phone;
+    }
+
+    function openEditProfileModal() {
+      openModal('Edit Demo Profile', `
+        <form onsubmit="saveDemoProfile(event)">
+          <div class="form-field">
+            <label class="form-label" for="prof-name">Full Name</label>
+            <input id="prof-name" class="neo-input" type="text" required value="${escapeHtml(appState.profile.name)}" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="prof-email">Email Address</label>
+            <input id="prof-email" class="neo-input" type="email" required value="${escapeHtml(appState.profile.email)}" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="prof-phone">Phone Number</label>
+            <input id="prof-phone" class="neo-input" type="tel" required value="${escapeHtml(appState.profile.phone)}" />
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 18px;">
+            <button type="button" class="neo-btn" style="flex: 1;" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="neo-btn-solid" style="flex: 1;">Save Profile</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveDemoProfile(e) {
+      e.preventDefault();
+      appState.profile.name = document.getElementById('prof-name').value.trim();
+      appState.profile.email = document.getElementById('prof-email').value.trim();
+      appState.profile.phone = document.getElementById('prof-phone').value.trim();
+      saveState();
+      renderProfileDisplay();
+      closeModal();
+      showToast('Demo profile updated.', 'success');
+    }
+
+    function openPaymentsModal() {
+      const listHtml = appState.orders.length === 0
+        ? `<div class="neo-inset" style="padding: 18px; text-align: center; font-size: 0.84rem; color: var(--text-secondary);">No payment records found in your demo history.</div>`
+        : appState.orders.map((o) => `
+            <div class="neo-surface-sm" style="padding: 13px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 0.88rem; font-weight: 600;">${escapeHtml(o.planName)}</div>
+                <div style="font-size: 0.76rem; color: var(--text-secondary);">${escapeHtml(o.id)} &bull; ${escapeHtml(o.date)}</div>
+              </div>
+              <div style="font-weight: 600; color: var(--primary);">$${Number(o.amount).toFixed(2)}</div>
+            </div>
+          `).join('');
+
+      openModal('Payment History', `
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 14px;">Demonstration billing statements stored locally.</p>
+        ${listHtml}
+        <button class="neo-btn" style="width: 100%; margin-top: 12px;" onclick="closeModal()">Close</button>
+      `);
+    }
+
+    function openSettingsModal() {
+      openModal('Application Settings', `
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;">
+          <div class="neo-surface-sm" style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <div style="font-size: 0.9rem; font-weight: 600;">Order Notifications</div>
+              <div style="font-size: 0.76rem; color: var(--text-secondary);">Show confirmation alerts on demo purchases</div>
+            </div>
+            <button type="button" class="neo-switch ${appState.settings.orderAlerts ? 'on' : ''}" onclick="toggleSetting('orderAlerts', this)" aria-label="Toggle Order Notifications"></button>
+          </div>
+
+          <div class="neo-surface-sm" style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <div style="font-size: 0.9rem; font-weight: 600;">Home Screen App</div>
+              <div style="font-size: 0.76rem; color: var(--text-secondary);">Install NOVO SERVICES as a standalone app</div>
+            </div>
+            <button type="button" class="neo-btn-primary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="closeModal(); triggerInstallFlow();">Install</button>
+          </div>
+        </div>
+        <button class="neo-btn" style="width: 100%;" onclick="closeModal()">Done</button>
+      `);
+    }
+
+    function toggleSetting(key, btnEl) {
+      appState.settings[key] = !appState.settings[key];
+      btnEl.classList.toggle('on', appState.settings[key]);
+      saveState();
+      showToast('Preference saved.', 'info');
+    }
+
+    function openSupportModal() {
+      openModal('Contact Novo Support', `
+        <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;">Have a question about Cloud Storage, Wi-Fi Fiber plans, or Web Hosting? Send a message below.</p>
+        <form onsubmit="submitSupportTicket(event)">
+          <div class="form-field">
+            <label class="form-label" for="sup-topic">Service Category</label>
+            <select id="sup-topic" class="neo-input">
+              <option value="Cloud Service">Cloud Service</option>
+              <option value="Wi-Fi Internet">Wi-Fi Internet</option>
+              <option value="Web Hosting">Web Hosting</option>
+              <option value="Billing & Account">Billing &amp; Account</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="sup-message">How can we assist you?</label>
+            <textarea id="sup-message" class="neo-textarea" required placeholder="Describe your enquiry..."></textarea>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="neo-btn" style="flex: 1;" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="neo-btn-solid" style="flex: 1.4;">Send Enquiry</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitSupportTicket(e) {
+      e.preventDefault();
+      const topic = document.getElementById('sup-topic').value;
+      recordActivity('view', `Support Enquiry (${topic})`, 'Submitted via Help & Support');
+      closeModal();
+      showToast('Support request logged. Our team will respond shortly.', 'success');
+    }
+
+    function openNotificationsModal() {
+      appState.notifications.forEach((n) => (n.unread = false));
+      saveState();
+      updateNotifBadge();
+
+      const html = appState.notifications.map((n) => `
+        <div class="neo-surface-sm" style="padding: 14px 16px; margin-bottom: 10px;">
+          <div style="display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+            <span style="font-size: 0.88rem; font-weight: 600; color: var(--text-main);">${escapeHtml(n.title)}</span>
+            <span style="font-size: 0.72rem; color: var(--primary); font-weight: 600;">${escapeHtml(n.time)}</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">${escapeHtml(n.message)}</p>
+        </div>
+      `).join('');
+
+      openModal('Notifications', `
+        ${html}
+        <button class="neo-btn" style="width: 100%; margin-top: 10px;" onclick="closeModal()">Close</button>
+      `);
+    }
+
+    function updateNotifBadge() {
+      const hasUnread = appState.notifications.some((n) => n.unread);
+      document.getElementById('notif-dot').classList.toggle('hidden', !hasUnread);
+    }
+
+    function openLegalModal(type) {
+      const contentMap = {
+        about: {
+          title: 'About NOVO SERVICES',
+          body: 'NOVO SERVICES is a unified digital infrastructure platform bringing Cloud Storage, High-Speed Wi-Fi Internet Services, and Managed Web Hosting together inside a clean, tactile mobile-first interface.'
+        },
+        privacy: {
+          title: 'Privacy Policy',
+          body: 'This frontend application stores demonstration profile details, recent activity, and sample orders exclusively in your local browser storage (localStorage). No external telemetry or backend tracking is active in this standalone build.'
+        },
+        terms: {
+          title: 'Terms & Conditions',
+          body: 'All service tiers, bandwidth figures, storage capacities, and prices presented in version 1.06.12.26.01.51.a are placeholder demonstration structures and do not constitute binding commercial offers or live provisioned infrastructure.'
+        }
+      };
+
+      const item = contentMap[type] || contentMap.about;
+      openModal(item.title, `
+        <div class="neo-inset" style="padding: 16px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.58; margin-bottom: 16px;">
+          ${item.body}
+        </div>
+        <button class="neo-btn-primary" style="width: 100%;" onclick="closeModal()">Close</button>
+      `);
+    }
+
+    function handleDemoLogout() {
+      localStorage.removeItem('novo_services_state_v1');
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderProfileDisplay();
+      renderRecentActivity();
+      renderOrdersScreen();
+      updateNotifBadge();
+      navigateTo('home');
+      showToast('Demo session reset to default state.', 'warning');
+    }
+
+    /* ==========================================================================
+       12. MODAL & NEOMORPHISM TOAST SYSTEM
+       ========================================================================== */
+    function openModal(title, bodyHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      const backdrop = document.getElementById('app-modal-backdrop');
+      backdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('app-modal-backdrop').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'app-modal-backdrop') {
+        closeModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    const TOAST_ICONS = {
+      success: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      error: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+      warning: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      info: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`
+    };
+
+    function showToast(message, type = 'info') {
+      const stack = document.getElementById('toast-stack');
+      const toast = document.createElement('div');
+      toast.className = `neo-toast toast-${type}`;
+      toast.setAttribute('role', 'status');
+      toast.innerHTML = `
+        <div class="toast-left">
+          <div class="toast-icon">${TOAST_ICONS[type] || TOAST_ICONS.info}</div>
+          <div class="toast-text">${escapeHtml(message)}</div>
+        </div>
+        <button class="neo-icon-btn" style="width: 30px; height: 30px;" aria-label="Dismiss notification">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      `;
+
+      const removeToast = () => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 230);
+      };
+
+      toast.querySelector('button').addEventListener('click', removeToast);
+      stack.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.add('show');
+      });
+
+      setTimeout(removeToast, 3500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* ==========================================================================
+       13. BOOTSTRAP APPLICATION
+       ========================================================================== */
+    (function initApp() {
+      updateDynamicGreeting();
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+      renderRecentActivity();
+      renderProfileDisplay();
+      updateNotifBadge();
+      renderCloudPlans();
+      renderWifiPlans();
+      renderHostingPlans();
+    })();
+  </script>
+</body>
+</html>
