@@ -17,7 +17,7 @@
 
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS — MODERN FLAT 3D + CLEAN PREMIUM SAAS UI
+       1. DESIGN TOKENS — MODERN FLAT 3D + CLEAN PREMIUM SAAS UI (LOCKED)
        ========================================================================== */
     :root {
       --bg-canvas: #F7FAFC;
@@ -38,7 +38,6 @@
       --warning: #D97706;
       --warning-soft: #FEF3C7;
 
-      /* Subtle Modern SaaS Elevation (Zero Neomorphism, Zero Glassmorphism) */
       --shadow-xs: 0 1px 2px rgba(18, 43, 69, 0.04);
       --shadow-sm: 0 4px 12px rgba(18, 43, 69, 0.05);
       --shadow-md: 0 10px 25px -5px rgba(18, 43, 69, 0.07), 0 4px 10px -2px rgba(18, 43, 69, 0.03);
@@ -116,7 +115,7 @@
       cursor: pointer;
     }
 
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    button:focus-visible, select:focus-visible, textarea:focus-visible, input:not(.search-field):focus-visible {
       outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
@@ -159,6 +158,12 @@
       transform: scale(0.98);
     }
 
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-primary {
       background: var(--primary);
       color: #FFFFFF;
@@ -166,7 +171,7 @@
       box-shadow: var(--shadow-primary);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
     }
@@ -178,7 +183,7 @@
       box-shadow: var(--shadow-xs);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: var(--bg-subtle);
       border-color: #D5E0EA;
     }
@@ -189,7 +194,7 @@
       border: 1px solid var(--primary-border);
     }
 
-    .btn-soft:hover {
+    .btn-soft:hover:not(:disabled) {
       background: #D6F1FC;
     }
 
@@ -405,7 +410,7 @@
     }
 
     /* ==========================================================================
-       6. GLOBAL SEARCH BAR
+       6. GLOBAL SEARCH BAR (FIXED: SINGLE CLEAN OUTER CONTAINER, ZERO INNER BORDER)
        ========================================================================== */
     .search-wrapper {
       position: relative;
@@ -422,7 +427,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-xs);
-      transition: border-color 150ms ease, box-shadow 150ms ease;
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
     }
 
     .search-box:focus-within {
@@ -433,19 +438,51 @@
     .search-box svg {
       color: var(--text-secondary);
       flex-shrink: 0;
+      transition: color 160ms ease;
+    }
+
+    .search-box:focus-within svg {
+      color: var(--primary);
     }
 
     .search-field {
       flex: 1;
-      border: none;
-      background: transparent;
+      height: 100%;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
       font-size: 0.9rem;
-      outline: none;
+      line-height: normal;
+      color: var(--navy);
       min-width: 0;
+    }
+
+    .search-field:focus,
+    .search-field:focus-visible,
+    .search-field:active {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    .search-field::-webkit-search-decoration,
+    .search-field::-webkit-search-cancel-button,
+    .search-field::-webkit-search-results-button,
+    .search-field::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     .search-field::placeholder {
       color: var(--text-secondary);
+      opacity: 1;
     }
 
     .search-dropdown {
@@ -702,7 +739,6 @@
       margin-top: auto;
     }
 
-    /* Fourth Promotional Banner: More Services Coming Soon */
     .coming-soon-banner {
       background: var(--bg-card);
       border: 1px dashed #CBD7E3;
@@ -1018,7 +1054,158 @@
     }
 
     /* ==========================================================================
-       11. NAVIGATION (MOBILE BOTTOM BAR & DESKTOP SIDEBAR)
+       11. ORDER SUCCESS SCREEN & ANIMATED #04ACE6 CHECKMARK
+       ========================================================================== */
+    .success-container {
+      max-width: 560px;
+      margin: 8px auto 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .success-container {
+        padding: 40px 36px;
+      }
+    }
+
+    .success-badge-wrap {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-svg-anim {
+      width: 88px;
+      height: 88px;
+      overflow: visible;
+    }
+
+    .success-ring-bg {
+      fill: var(--primary-soft);
+      transform-origin: 44px 44px;
+      animation: ringScaleIn 420ms var(--ease-out) forwards;
+    }
+
+    .success-ring-stroke {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      transform-origin: 44px 44px;
+      transform: rotate(-90deg);
+      animation: ringDraw 520ms var(--ease-out) 80ms forwards;
+    }
+
+    .success-tick-path {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+      animation: tickDraw 380ms var(--ease-out) 420ms forwards;
+    }
+
+    @keyframes ringScaleIn {
+      0% {
+        transform: scale(0.65);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes ringDraw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes tickDraw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .success-title-anim {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeSlideUp 320ms var(--ease-out) 520ms forwards;
+    }
+
+    .success-desc-anim {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      max-width: 420px;
+      margin: 0 auto 24px;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeSlideUp 320ms var(--ease-out) 620ms forwards;
+    }
+
+    .success-receipt-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: left;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeSlideUp 340ms var(--ease-out) 700ms forwards;
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .receipt-row:first-child {
+      padding-top: 0;
+    }
+
+    .receipt-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .receipt-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .receipt-val {
+      color: var(--navy);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       12. NAVIGATION (MOBILE BOTTOM BAR & DESKTOP SIDEBAR)
        ========================================================================== */
     .mobile-bottom-nav {
       position: fixed;
@@ -1078,7 +1265,7 @@
     }
 
     /* ==========================================================================
-       12. MODALS, CART DRAWER & TOASTS
+       13. MODALS, FORM CONTROLS & TOASTS
        ========================================================================== */
     .modal-overlay {
       position: fixed;
@@ -1169,7 +1356,6 @@
       outline: none;
     }
 
-    /* Toggle Switch */
     .toggle-pill {
       width: 46px;
       height: 26px;
@@ -1201,7 +1387,6 @@
       transform: translateX(20px);
     }
 
-    /* Toast Notifications */
     .toast-container {
       position: fixed;
       top: calc(16px + var(--safe-top));
@@ -1319,7 +1504,7 @@
           <div class="greeting-wrap">
             <div class="greeting-line">
               <span id="greeting-icon" class="greeting-svg" aria-hidden="true"></span>
-              <span id="greeting-label" class="greeting-heading">Good Morning</span>
+              <span id="greeting-label" class="greeting-heading">Good Morning, User</span>
             </div>
             <div class="greeting-subtext">Welcome to Novo Services</div>
           </div>
@@ -1362,12 +1547,12 @@
         </div>
       </div>
 
-      <!-- FUNCTIONAL SEARCH BAR -->
+      <!-- FUNCTIONAL SEARCH BAR (CLEAN OUTER CONTAINER ONLY) -->
       <div class="search-wrapper">
         <div class="search-box">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="search-input" class="search-field" type="search" placeholder="Search cloud plans, fiber Wi-Fi speeds, web hosting..." autocomplete="off" aria-label="Search NOVO SERVICES" />
-          <button id="search-clear" style="display: none; color: var(--text-secondary); padding: 4px;" onclick="resetSearch()" aria-label="Clear search">
+          <input id="search-input" class="search-field" type="text" inputmode="search" placeholder="Search cloud plans, fiber Wi-Fi speeds, web hosting..." autocomplete="off" spellcheck="false" aria-label="Search NOVO SERVICES" />
+          <button id="search-clear" type="button" style="display: none; color: var(--text-secondary); padding: 4px;" onclick="resetSearch()" aria-label="Clear search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
@@ -1378,7 +1563,7 @@
            SCREEN 1: DASHBOARD HOME
            ==================================================================== -->
       <section id="screen-home" class="screen active" aria-label="Dashboard Home">
-        <!-- Hero Section with Modern Flat 3D Cloud & Connectivity Vector -->
+        <!-- Hero Section -->
         <div class="hero-panel">
           <div>
             <div class="hero-eyebrow">
@@ -1399,42 +1584,35 @@
             </div>
           </div>
 
-          <!-- Custom Flat 3D Isometric Infrastructure Illustration -->
           <div class="hero-art-box" aria-hidden="true">
             <svg class="flat3d-float" width="230" height="168" viewBox="0 0 230 168" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Isometric Base Platform -->
               <path d="M115 152L30 108L115 64L200 108L115 152Z" fill="#E1EFF8" stroke="#B8E7F8" stroke-width="1.5"/>
               <path d="M30 108L115 152V162L30 118V108Z" fill="#C7E3F4"/>
               <path d="M200 108L115 152V162L200 118V108Z" fill="#B1D8F0"/>
-              <!-- Server Rack Left 3D Block -->
               <path d="M74 96L46 82L74 68L102 82L74 96Z" fill="#FFFFFF" stroke="#DCE6F0" stroke-width="1.2"/>
               <path d="M46 82L74 96V122L46 108V82Z" fill="#E8EEF3"/>
               <path d="M102 82L74 96V122L102 108V82Z" fill="#122B45"/>
               <circle cx="84" cy="98" r="2.2" fill="#04ACE6"/>
               <circle cx="91" cy="94" r="2.2" fill="#04ACE6"/>
-              <!-- Fiber Node Right 3D Block -->
               <path d="M156 96L128 82L156 68L184 82L156 96Z" fill="#FFFFFF" stroke="#DCE6F0" stroke-width="1.2"/>
               <path d="M128 82L156 96V122L128 108V82Z" fill="#122B45"/>
               <path d="M184 82L156 96V122L184 108V82Z" fill="#E8EEF3"/>
               <circle cx="144" cy="96" r="2.5" fill="#04ACE6"/>
-              <!-- Elevated Flat 3D Cloud Core -->
               <path d="M148 48H86C74.9543 48 66 39.0457 66 28C66 17.7568 73.702 9.31259 83.6352 8.13684C88.2421 3.1337 94.8555 0 102.2 0C114.661 0 125.008 9.0279 127.037 20.9039C128.602 20.3193 130.296 20 132.067 20C140.866 20 148 27.134 148 35.9333V48Z" transform="translate(8, 12)" fill="#04ACE6"/>
               <path d="M144 52H84C74.0589 52 66 43.9411 66 34C66 24.7811 72.9318 17.1813 81.8717 16.1232C86.0179 11.6203 91.97 8.8 98.58 8.8C109.795 8.8 119.107 16.9251 120.933 27.6135C122.342 27.0874 123.866 26.8 125.46 26.8C133.38 26.8 139.8 33.2206 139.8 41.14V52H144Z" transform="translate(8, 12)" fill="#39C2F2"/>
-              <!-- Data Links -->
               <path d="M115 64V88" stroke="#04ACE6" stroke-width="2" stroke-dasharray="3 3"/>
               <circle cx="115" cy="90" r="4" fill="#04ACE6"/>
             </svg>
           </div>
         </div>
 
-        <!-- OUR SERVICES (2-Column Mobile, 3-Column Desktop) -->
+        <!-- OUR SERVICES -->
         <div class="section-head">
           <h2 class="section-title">OUR SERVICES</h2>
           <span class="badge badge-cyan">Enterprise Grade</span>
         </div>
 
         <div class="services-grid">
-          <!-- SERVICE 1: CLOUD SERVICE -->
           <button class="service-tile" onclick="openServiceDetail('cloud')">
             <div>
               <div class="service-icon-box">
@@ -1449,7 +1627,6 @@
             </span>
           </button>
 
-          <!-- SERVICE 2: WI-FI SERVICE -->
           <button class="service-tile" onclick="openServiceDetail('wifi')">
             <div>
               <div class="service-icon-box">
@@ -1464,7 +1641,6 @@
             </span>
           </button>
 
-          <!-- SERVICE 3: WEB HOSTING -->
           <button class="service-tile" onclick="openServiceDetail('hosting')">
             <div>
               <div class="service-icon-box">
@@ -1480,7 +1656,7 @@
           </button>
         </div>
 
-        <!-- FOURTH PROMOTIONAL SECTION: MORE SERVICES COMING SOON -->
+        <!-- MORE SERVICES COMING SOON -->
         <div class="coming-soon-banner" role="region" aria-label="Upcoming Services">
           <div style="display: flex; align-items: center; gap: 14px;">
             <div style="width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--bg-subtle); border: 1px solid var(--border); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -1494,7 +1670,7 @@
           <span class="badge badge-navy">Roadmap 2026</span>
         </div>
 
-        <!-- QUICK MANAGEMENT SHORTCUTS -->
+        <!-- QUICK WORKSPACE ACCESS -->
         <div class="section-head">
           <h2 class="section-title">Quick Workspace Access</h2>
         </div>
@@ -1592,7 +1768,7 @@
           </div>
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--text-secondary);">
             <span>&copy; <span id="footer-year"></span> NOVO SERVICES. All rights reserved.</span>
-            <span>Version 1.06.12.26.02.01.a</span>
+            <span>Version 1.06.12.26.02.09.a</span>
           </div>
         </footer>
       </section>
@@ -1833,7 +2009,7 @@
         <div class="sub-header">
           <div>
             <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--navy);">Orders &amp; Active Services</h2>
-            <p style="font-size: 0.84rem; color: var(--text-secondary);">Manage your demonstration orders, active subscriptions, and renewals.</p>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Manage your placed orders, active subscriptions, and renewals.</p>
           </div>
           <div class="pill-tabs">
             <button class="pill-tab active" data-order-view="orders" onclick="switchOrderView('orders')">My Orders</button>
@@ -1845,31 +2021,26 @@
       </section>
 
       <!-- ====================================================================
-           SCREEN 7: ACCOUNT, PAYMENT HISTORY & SETTINGS
+           SCREEN 7: DEDICATED ORDER SUCCESS SCREEN (ANIMATED #04ACE6 CHECKMARK)
+           ==================================================================== -->
+      <section id="screen-order-success" class="screen" aria-label="Order Confirmation">
+        <div id="order-success-mount"></div>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 8: USER ACCOUNT (TRUE GUEST STATE WHEN NOT LOGGED IN)
            ==================================================================== -->
       <section id="screen-account" class="screen" aria-label="User Account">
         <div class="sub-header">
           <div>
             <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--navy);">Account &amp; Preferences</h2>
-            <p style="font-size: 0.84rem; color: var(--text-secondary);">Manage your local demonstration profile, billing records, and settings.</p>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Sign in to personalize your workspace or manage your saved preferences.</p>
           </div>
-          <span class="badge badge-navy">Demo Profile</span>
+          <span id="account-session-badge" class="badge badge-navy">Signed Out</span>
         </div>
 
-        <!-- Profile Header Card -->
-        <div class="saas-card" style="padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px;">
-          <div style="display: flex; align-items: center; gap: 14px;">
-            <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
-            <div>
-              <div id="acct-name" style="font-size: 1.05rem; font-weight: 700; color: var(--navy);">Rohan Kulkarni</div>
-              <div id="acct-email" style="font-size: 0.84rem; color: var(--text-secondary);">rohan.kulkarni@novodemo.in</div>
-              <div id="acct-phone" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">+91 98204 51290</div>
-            </div>
-          </div>
-          <button class="btn btn-secondary btn-sm" onclick="openEditAccountModal()">Edit Profile</button>
-        </div>
+        <!-- Dynamic Profile / Guest Auth Container -->
+        <div id="account-profile-mount"></div>
 
         <!-- Account Menu List -->
         <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
@@ -1939,10 +2110,7 @@
           </button>
         </div>
 
-        <button class="btn btn-secondary" style="width: 100%; color: var(--error);" onclick="resetDemoWorkspace()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-          <span>Reset Demo Data</span>
-        </button>
+        <div id="account-logout-mount"></div>
       </section>
     </main>
   </div>
@@ -2153,7 +2321,7 @@
     })();
 
     /* ==========================================================================
-       4. DYNAMIC GREETING ENGINE
+       4. DYNAMIC GREETING ENGINE (WITH USER FALLBACK OR AUTHENTICATED NAME)
        ========================================================================== */
     const GREETING_SVG_MAP = {
       morning: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>`,
@@ -2162,26 +2330,34 @@
       night: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`
     };
 
+    function getActiveDisplayName() {
+      if (state && state.user && typeof state.user.name === 'string' && state.user.name.trim().length > 0) {
+        return state.user.name.trim();
+      }
+      return 'User';
+    }
+
     function refreshGreeting() {
       const hr = new Date().getHours();
-      let label = 'Good Morning';
+      let salutation = 'Good Morning';
       let svg = GREETING_SVG_MAP.morning;
 
       if (hr >= 5 && hr < 12) {
-        label = 'Good Morning';
+        salutation = 'Good Morning';
         svg = GREETING_SVG_MAP.morning;
       } else if (hr >= 12 && hr < 17) {
-        label = 'Good Afternoon';
+        salutation = 'Good Afternoon';
         svg = GREETING_SVG_MAP.afternoon;
       } else if (hr >= 17 && hr < 21) {
-        label = 'Good Evening';
+        salutation = 'Good Evening';
         svg = GREETING_SVG_MAP.evening;
       } else {
-        label = 'Good Night';
+        salutation = 'Good Night';
         svg = GREETING_SVG_MAP.night;
       }
 
-      document.getElementById('greeting-label').textContent = label;
+      const displayName = getActiveDisplayName();
+      document.getElementById('greeting-label').textContent = `${salutation}, ${displayName}`;
       document.getElementById('greeting-icon').innerHTML = svg;
     }
 
@@ -2424,16 +2600,12 @@
     ];
 
     /* ==========================================================================
-       6. FRONTEND PERSISTENCE (LOCALSTORAGE)
+       6. FRONTEND PERSISTENCE (NO DEFAULT LOGGED-IN USER)
        ========================================================================== */
     const STORAGE_KEY = 'novo_services_saas_v2';
 
     const INITIAL_STATE = {
-      profile: {
-        name: 'Rohan Kulkarni',
-        email: 'rohan.kulkarni@novodemo.in',
-        phone: '+91 98204 51290'
-      },
+      user: null, // Null when no user session exists (guest mode)
       cart: [],
       orders: [],
       activity: [],
@@ -2457,14 +2629,26 @@
     let wifiTab = 'home';
     let hostCycle = 'monthly';
     let currentOrderView = 'orders';
+    let isSubmittingOrder = false;
 
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(INITIAL_STATE));
         const parsed = JSON.parse(raw);
+
+        // Only restore an explicit authenticated user session (never auto-create a demo user)
+        const validUser = (parsed.user && parsed.user.isAuthenticated === true && parsed.user.name)
+          ? {
+              isAuthenticated: true,
+              name: String(parsed.user.name),
+              email: String(parsed.user.email || ''),
+              phone: String(parsed.user.phone || '')
+            }
+          : null;
+
         return {
-          profile: { ...INITIAL_STATE.profile, ...(parsed.profile || {}) },
+          user: validUser,
           cart: Array.isArray(parsed.cart) ? parsed.cart : [],
           orders: Array.isArray(parsed.orders) ? parsed.orders : [],
           activity: Array.isArray(parsed.activity) ? parsed.activity : [],
@@ -2479,8 +2663,9 @@
     function persistState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
       } catch (e) {
-        // Ignore storage quota issues
+        return false;
       }
     }
 
@@ -2514,7 +2699,10 @@
       document.querySelectorAll('.screen').forEach((el) => el.classList.remove('active'));
       target.classList.add('active');
 
-      const navGroup = ['cloud', 'wifi', 'hosting'].includes(screenName) ? 'services' : screenName;
+      const navGroup = ['cloud', 'wifi', 'hosting'].includes(screenName)
+        ? 'services'
+        : (screenName === 'order-success' ? 'orders' : screenName);
+
       document.querySelectorAll('[data-nav]').forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-nav') === navGroup);
       });
@@ -2765,7 +2953,7 @@
     }
 
     /* ==========================================================================
-       9. SHOPPING CART & CHECKOUT INTERFACE (INR + GST SUMMARY)
+       9. SHOPPING CART, CHECKOUT & ORDER SUCCESS SCREEN
        ========================================================================== */
     function resolvePlan(serviceType, planId) {
       if (serviceType === 'cloud') return CLOUD_DATA.find((x) => x.id === planId);
@@ -2880,15 +3068,19 @@
         return;
       }
 
+      isSubmittingOrder = false;
       const subtotal = state.cart.reduce((sum, item) => sum + item.price, 0);
       const gst = Math.round(subtotal * 0.18);
       const total = subtotal + gst;
 
-      openModal('Checkout Interface (Demo)', `
+      const prefillName = state.user ? state.user.name : '';
+      const prefillEmail = state.user ? state.user.email : '';
+
+      openModal('Checkout Summary', `
         <div style="background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: var(--radius-md); padding: 13px 15px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
           <div>
             <div style="font-size: 0.78rem; font-weight: 600; color: var(--navy-soft);">${state.cart.length} Selected Plan(s) &bull; Incl. 18% GST</div>
-            <div style="font-size: 0.74rem; color: var(--text-secondary);">Demonstration Order Summary</div>
+            <div style="font-size: 0.74rem; color: var(--text-secondary);">Order Total</div>
           </div>
           <div style="font-size: 1.18rem; font-weight: 700; color: var(--primary);">${formatINR(total)}</div>
         </div>
@@ -2896,14 +3088,14 @@
         <form onsubmit="completeDemoCheckout(event, ${subtotal}, ${gst}, ${total})">
           <div class="form-group">
             <label class="form-label" for="chk-fullname">Customer / Company Name</label>
-            <input id="chk-fullname" class="form-control" type="text" required value="${escapeHtml(state.profile.name)}" />
+            <input id="chk-fullname" class="form-control" type="text" required placeholder="Enter full name" value="${escapeHtml(prefillName)}" />
           </div>
           <div class="form-group">
             <label class="form-label" for="chk-email">Billing Email</label>
-            <input id="chk-email" class="form-control" type="email" required value="${escapeHtml(state.profile.email)}" />
+            <input id="chk-email" class="form-control" type="email" required placeholder="name@example.com" value="${escapeHtml(prefillEmail)}" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="chk-method">Preferred Payment Mode (Demo)</label>
+            <label class="form-label" for="chk-method">Preferred Payment Mode</label>
             <select id="chk-method" class="form-control">
               <option value="UPI (GPay / PhonePe / BHIM)">UPI (GPay / PhonePe / BHIM)</option>
               <option value="NetBanking (Indian Banks)">NetBanking (Indian Banks)</option>
@@ -2911,11 +3103,11 @@
             </select>
           </div>
           <p style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.45;">
-            No real financial transaction occurs. Confirming places a demonstration order in your local workspace.
+            Demonstration mode: no real payment will be charged. Your order is saved locally for verification.
           </p>
           <div style="display: flex; gap: 10px;">
             <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="openCartModal()">Back to Cart</button>
-            <button type="submit" class="btn btn-primary" style="flex: 1.4;">Confirm Demo Order</button>
+            <button id="confirm-order-submit-btn" type="submit" class="btn btn-primary" style="flex: 1.4;">Place Order</button>
           </div>
         </form>
       `);
@@ -2923,38 +3115,143 @@
 
     function completeDemoCheckout(e, subtotal, gst, total) {
       e.preventDefault();
+      if (isSubmittingOrder) return;
+      if (!state.cart || state.cart.length === 0) {
+        showToast('Your cart is empty.', 'error');
+        return;
+      }
+
+      const customerName = document.getElementById('chk-fullname').value.trim();
+      const customerEmail = document.getElementById('chk-email').value.trim();
       const paymentMode = document.getElementById('chk-method').value;
+
+      if (!customerName || !customerEmail) {
+        showToast('Please enter your name and billing email.', 'error');
+        return;
+      }
+
+      isSubmittingOrder = true;
+      const submitBtn = document.getElementById('confirm-order-submit-btn');
+      if (submitBtn) submitBtn.disabled = true;
+
       const orderNumber = 'NOVO-' + Math.floor(100000 + Math.random() * 900000);
       const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const orderedItems = [...state.cart];
 
       const newOrder = {
         id: orderNumber,
-        items: [...state.cart],
+        customerName,
+        customerEmail,
+        items: orderedItems,
         subtotal,
         gst,
         total,
         paymentMode,
-        status: 'Active (Demo)',
+        status: 'Successfully Placed',
         date: dateStr,
         renewalCount: 0
       };
 
+      const previousOrders = [...state.orders];
       state.orders.unshift(newOrder);
       state.cart = [];
       state.notifications.unshift({
         id: 'notif-' + Date.now(),
-        title: `Order ${orderNumber} Confirmed`,
-        body: `Demo order totaling ${formatINR(total)} recorded via ${paymentMode}.`,
+        title: `Order ${orderNumber} Placed`,
+        body: `Order totaling ${formatINR(total)} recorded via ${paymentMode}.`,
         time: 'Just now',
         unread: true
       });
 
-      persistState();
+      const savedOk = persistState();
+      let verifiedInStorage = false;
+      try {
+        const checkRaw = localStorage.getItem(STORAGE_KEY);
+        if (checkRaw) {
+          const parsedCheck = JSON.parse(checkRaw);
+          verifiedInStorage = Array.isArray(parsedCheck.orders) && parsedCheck.orders.some((o) => o.id === orderNumber);
+        }
+      } catch (err) {
+        verifiedInStorage = false;
+      }
+
+      if (!savedOk || !verifiedInStorage) {
+        state.orders = previousOrders;
+        state.cart = orderedItems;
+        isSubmittingOrder = false;
+        if (submitBtn) submitBtn.disabled = false;
+        showToast('Unable to save order to localStorage. Please check browser storage permissions.', 'error');
+        return;
+      }
+
       updateHeaderCounters();
-      logActivity('order', `Placed Order ${orderNumber}`, `${newOrder.items.length} service(s) • ${formatINR(total)}`);
+      logActivity('order', `Placed Order ${orderNumber}`, `${orderedItems.length} service(s) • ${formatINR(total)}`);
       closeModal();
-      showToast(`Order ${orderNumber} placed (${formatINR(total)}).`, 'success');
-      navigateTo('orders', 'orders');
+      isSubmittingOrder = false;
+
+      renderOrderSuccessScreen(newOrder);
+      navigateTo('order-success');
+    }
+
+    function renderOrderSuccessScreen(order) {
+      const mount = document.getElementById('order-success-mount');
+      if (!mount || !order) return;
+
+      const serviceNames = [...new Set(order.items.map((i) => i.service))].join(', ');
+      const planNames = order.items.map((i) => `${i.name} (${i.cycle})`).join(', ');
+
+      mount.innerHTML = `
+        <div class="success-container">
+          <div class="success-badge-wrap" aria-hidden="true">
+            <svg class="success-svg-anim" viewBox="0 0 88 88">
+              <circle class="success-ring-bg" cx="44" cy="44" r="38" />
+              <circle class="success-ring-stroke" cx="44" cy="44" r="38" />
+              <path class="success-tick-path" d="M27 45.5L38.5 57L61.5 33" />
+            </svg>
+          </div>
+
+          <h2 class="success-title-anim">Service Placed Successfully</h2>
+          <p class="success-desc-anim">Thank you for choosing Novo Services. Your order has been placed successfully.</p>
+
+          <div class="success-receipt-card">
+            <div class="receipt-row">
+              <span class="receipt-label">Order ID</span>
+              <span class="receipt-val" style="color: var(--primary);">${escapeHtml(order.id)}</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Service Name</span>
+              <span class="receipt-val">${escapeHtml(serviceNames)}</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Selected Plan</span>
+              <span class="receipt-val">${escapeHtml(planNames)}</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Amount</span>
+              <span class="receipt-val" style="color: var(--primary); font-size: 0.98rem;">${formatINR(order.total)}</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Order Date</span>
+              <span class="receipt-val">${escapeHtml(order.date)}</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Order Status</span>
+              <span class="badge badge-cyan">Successfully Placed</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button class="btn btn-primary" style="flex: 1; min-width: 160px;" onclick="navigateTo('orders', 'orders')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>View My Orders</span>
+            </button>
+            <button class="btn btn-secondary" style="flex: 1; min-width: 160px;" onclick="navigateTo('home')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span>Back to Home</span>
+            </button>
+          </div>
+        </div>
+      `;
     }
 
     /* ==========================================================================
@@ -2979,9 +3276,9 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
               </div>
               <div style="font-weight: 700; font-size: 0.96rem; color: var(--navy); margin-bottom: 4px;">
-                ${currentOrderView === 'services' ? 'No Active Demo Services' : 'No Orders Recorded Yet'}
+                ${currentOrderView === 'services' ? 'No Active Services Yet' : 'No Orders Recorded Yet'}
               </div>
-              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 16px;">Select a Cloud, Wi-Fi, or Hosting plan to simulate checkout and subscription management.</p>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 16px;">Select a Cloud, Wi-Fi, or Hosting plan to place an order and manage subscriptions.</p>
               <button class="btn btn-primary btn-sm" onclick="navigateTo('services')">Explore Services</button>
             </div>
           </div>
@@ -2999,7 +3296,7 @@
                     <span style="font-weight: 700; font-size: 0.92rem; color: var(--primary);">${escapeHtml(ord.id)}</span>
                     <span style="font-size: 0.8rem; color: var(--text-secondary); margin-left: 8px;">${escapeHtml(ord.date)}</span>
                   </div>
-                  <span class="badge badge-success">${escapeHtml(ord.status)}</span>
+                  <span class="badge badge-cyan">${escapeHtml(ord.status)}</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;">
                   ${ord.items.map((it) => `
@@ -3018,7 +3315,6 @@
           </div>
         `;
       } else {
-        // Subscribed Services & Subscription Renewal View
         const flatServices = [];
         state.orders.forEach((ord) => {
           ord.items.forEach((it) => {
@@ -3033,7 +3329,7 @@
                 <div>
                   <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
                     <span class="badge badge-cyan">${escapeHtml(srv.service)}</span>
-                    <span class="badge badge-success">Active Demo</span>
+                    <span class="badge badge-success">Active</span>
                   </div>
                   <div style="font-size: 1rem; font-weight: 700; color: var(--navy);">${escapeHtml(srv.name)}</div>
                   <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
@@ -3060,26 +3356,27 @@
       targetOrder.renewalCount = (targetOrder.renewalCount || 0) + 1;
 
       const renewalOrderId = 'REN-' + Math.floor(100000 + Math.random() * 900000);
-      state.orders.unshift({
+      const renewalOrder = {
         id: renewalOrderId,
         items: [{ service: 'Subscription Renewal', name: planName, cycle: 'Renewal Term', price: basePrice }],
         subtotal: basePrice,
         gst,
         total,
-        paymentMode: 'Auto-Renewal Demo',
-        status: 'Renewed (Demo)',
+        paymentMode: 'Auto-Renewal',
+        status: 'Successfully Placed',
         date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
         renewalCount: targetOrder.renewalCount
-      });
+      };
 
+      state.orders.unshift(renewalOrder);
       persistState();
       logActivity('order', `Renewed ${planName}`, `${renewalOrderId} • ${formatINR(total)}`);
-      renderOrdersAndServices();
-      showToast(`Subscription renewed for ${planName} (${formatINR(total)}).`, 'success');
+      renderOrderSuccessScreen(renewalOrder);
+      navigateTo('order-success');
     }
 
     /* ==========================================================================
-       11. RECENT ACTIVITY, SEARCH, ACCOUNT, NOTIFICATIONS & SUPPORT
+       11. RECENT ACTIVITY, SEARCH, AUTHENTICATION, NOTIFICATIONS & SUPPORT
        ========================================================================== */
     function renderActivityBox() {
       const box = document.getElementById('recent-activity-box');
@@ -3122,7 +3419,6 @@
       `;
     }
 
-    // Search Index
     const SEARCH_CATALOG = [
       { title: 'Cloud Service', sub: 'Secure cloud storage and digital solutions', badge: 'Service', go: () => openServiceDetail('cloud') },
       { title: 'Wi-Fi Service', sub: 'High-speed fiber internet for homes & businesses', badge: 'Service', go: () => openServiceDetail('wifi') },
@@ -3217,26 +3513,136 @@
       showToast(`Referral code ${code} copied (${formatINR(500)} demo credit).`, 'success');
     }
 
+    /* ==========================================================================
+       ACCOUNT STATE RENDERING (GUEST VS AUTHENTICATED USER)
+       ========================================================================== */
     function renderAccountInfo() {
-      document.getElementById('acct-name').textContent = state.profile.name;
-      document.getElementById('acct-email').textContent = state.profile.email;
-      document.getElementById('acct-phone').textContent = state.profile.phone;
+      const badgeEl = document.getElementById('account-session-badge');
+      const profileMount = document.getElementById('account-profile-mount');
+      const logoutMount = document.getElementById('account-logout-mount');
+
+      if (!state.user || !state.user.isAuthenticated) {
+        badgeEl.className = 'badge badge-navy';
+        badgeEl.textContent = 'Not Signed In';
+
+        profileMount.innerHTML = `
+          <div class="saas-card" style="padding: 22px 20px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
+              <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div style="min-width: 0;">
+                <div style="font-size: 1.02rem; font-weight: 700; color: var(--navy);">Sign In to Your Account</div>
+                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px;">No active user session. Sign in to personalize your greeting and profile details.</div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openSignInModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+              <span>Sign In</span>
+            </button>
+          </div>
+        `;
+
+        logoutMount.innerHTML = '';
+        return;
+      }
+
+      badgeEl.className = 'badge badge-cyan';
+      badgeEl.textContent = 'Signed In';
+
+      profileMount.innerHTML = `
+        <div class="saas-card" style="padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <div style="font-size: 1.05rem; font-weight: 700; color: var(--navy);">${escapeHtml(state.user.name)}</div>
+              <div style="font-size: 0.84rem; color: var(--text-secondary);">${escapeHtml(state.user.email)}</div>
+              ${state.user.phone ? `<div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">${escapeHtml(state.user.phone)}</div>` : ''}
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="openEditAccountModal()">Edit Profile</button>
+        </div>
+      `;
+
+      logoutMount.innerHTML = `
+        <button class="btn btn-secondary" style="width: 100%; color: var(--error);" onclick="signOutUser()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span>Sign Out</span>
+        </button>
+      `;
+    }
+
+    function openSignInModal() {
+      openModal('Sign In to NOVO SERVICES', `
+        <p style="font-size: 0.83rem; color: var(--text-secondary); margin-bottom: 14px;">Enter your profile details to start an active session on this device.</p>
+        <form onsubmit="submitSignIn(event)">
+          <div class="form-group">
+            <label class="form-label" for="signin-name">Your Name</label>
+            <input id="signin-name" class="form-control" type="text" required placeholder="e.g. Rahul" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signin-email">Email Address</label>
+            <input id="signin-email" class="form-control" type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signin-phone">Mobile Number (Optional)</label>
+            <input id="signin-phone" class="form-control" type="tel" placeholder="+91 98000 00000" />
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 16px;">
+            <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex: 1.4;">Sign In</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitSignIn(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('signin-name').value.trim();
+      const emailVal = document.getElementById('signin-email').value.trim();
+      const phoneVal = document.getElementById('signin-phone').value.trim();
+
+      if (!nameVal || !emailVal) {
+        showToast('Please enter your name and email address.', 'error');
+        return;
+      }
+
+      state.user = {
+        isAuthenticated: true,
+        name: nameVal,
+        email: emailVal,
+        phone: phoneVal
+      };
+
+      persistState();
+      refreshGreeting();
+      renderAccountInfo();
+      logActivity('view', `Signed in as ${nameVal}`, 'Account session started');
+      closeModal();
+      showToast(`Signed in as ${nameVal}.`, 'success');
     }
 
     function openEditAccountModal() {
-      openModal('Edit Demonstration Profile', `
+      if (!state.user || !state.user.isAuthenticated) {
+        openSignInModal();
+        return;
+      }
+
+      openModal('Edit Profile', `
         <form onsubmit="saveAccountProfile(event)">
           <div class="form-group">
             <label class="form-label" for="ed-name">Full Name</label>
-            <input id="ed-name" class="form-control" type="text" required value="${escapeHtml(state.profile.name)}" />
+            <input id="ed-name" class="form-control" type="text" required value="${escapeHtml(state.user.name)}" />
           </div>
           <div class="form-group">
             <label class="form-label" for="ed-email">Email Address</label>
-            <input id="ed-email" class="form-control" type="email" required value="${escapeHtml(state.profile.email)}" />
+            <input id="ed-email" class="form-control" type="email" required value="${escapeHtml(state.user.email)}" />
           </div>
           <div class="form-group">
             <label class="form-label" for="ed-phone">Mobile Number</label>
-            <input id="ed-phone" class="form-control" type="tel" required value="${escapeHtml(state.profile.phone)}" />
+            <input id="ed-phone" class="form-control" type="tel" value="${escapeHtml(state.user.phone || '')}" />
           </div>
           <div style="display: flex; gap: 10px; margin-top: 16px;">
             <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="closeModal()">Cancel</button>
@@ -3248,20 +3654,30 @@
 
     function saveAccountProfile(e) {
       e.preventDefault();
-      state.profile.name = document.getElementById('ed-name').value.trim();
-      state.profile.email = document.getElementById('ed-email').value.trim();
-      state.profile.phone = document.getElementById('ed-phone').value.trim();
+      if (!state.user) return;
+      state.user.name = document.getElementById('ed-name').value.trim();
+      state.user.email = document.getElementById('ed-email').value.trim();
+      state.user.phone = document.getElementById('ed-phone').value.trim();
       persistState();
+      refreshGreeting();
       renderAccountInfo();
       closeModal();
       showToast('Profile details updated.', 'success');
+    }
+
+    function signOutUser() {
+      state.user = null;
+      persistState();
+      refreshGreeting();
+      renderAccountInfo();
+      showToast('You have been signed out.', 'info');
     }
 
     function openPaymentHistoryModal() {
       const content = state.orders.length === 0
         ? `<div class="empty-block" style="margin-bottom: 14px;">
              <div style="font-weight: 700; color: var(--navy); margin-bottom: 4px;">No Payment Transactions</div>
-             <p style="font-size: 0.8rem; color: var(--text-secondary);">Completed demo orders will display INR invoice records here.</p>
+             <p style="font-size: 0.8rem; color: var(--text-secondary);">Completed orders will display INR invoice records here.</p>
            </div>`
         : `<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
             ${state.orders.map((o) => `
@@ -3272,7 +3688,7 @@
                 </div>
                 <div style="text-align: right;">
                   <div style="font-weight: 700; color: var(--primary);">${formatINR(o.total)}</div>
-                  <div style="font-size: 0.7rem; color: var(--success); font-weight: 600;">Paid (Demo)</div>
+                  <div style="font-size: 0.7rem; color: var(--success); font-weight: 600;">Paid</div>
                 </div>
               </div>
             `).join('')}
@@ -3384,11 +3800,11 @@
         },
         privacy: {
           title: 'Privacy Notice',
-          text: 'This standalone frontend application saves demonstration profile settings, cart items, and order previews locally in browser localStorage. No external analytics or backend data collection is active.'
+          text: 'This standalone frontend application saves user session preferences, cart items, and placed orders locally in browser localStorage. No external analytics or backend data collection is active.'
         },
         terms: {
           title: 'Terms of Demonstration',
-          text: 'All plans, speeds, storage capacities, and Indian Rupee (₹) figures displayed in version 1.06.12.26.02.01.a are sample demonstration structures and do not represent live provisioned infrastructure.'
+          text: 'All plans, speeds, storage capacities, and Indian Rupee (₹) figures displayed in version 1.06.12.26.02.09.a are sample demonstration structures and do not represent live provisioned infrastructure.'
         }
       };
       const entry = docs[slug] || docs.about;
@@ -3398,18 +3814,6 @@
         </div>
         <button class="btn btn-primary" style="width: 100%;" onclick="closeModal()">Close</button>
       `);
-    }
-
-    function resetDemoWorkspace() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = JSON.parse(JSON.stringify(INITIAL_STATE));
-      persistState();
-      updateHeaderCounters();
-      renderAccountInfo();
-      renderActivityBox();
-      renderOrdersAndServices();
-      navigateTo('home');
-      showToast('Demo workspace reset to default.', 'info');
     }
 
     function updateHeaderCounters() {
